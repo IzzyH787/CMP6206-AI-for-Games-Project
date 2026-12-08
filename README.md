@@ -94,13 +94,17 @@ To ensure code standards are consistent across project (currently researching wh
 
 Will be set up with **Unity Test Runner** to test individual parts of logic from agents in specifically set up scenes *(e.g set scenarios to test dog's pathfinding in different conditions: player starts in sight, player starts out of sight, player is lost during pathfinding, player is unreachable player is out of bounds etc. )*
 
+#### Debug Gizmos
+
+Making use of Unity Gizmos to help debug if behaviour is acting different from expected. Used to visualise pathfinding, line of sight, calulated positions and radii.
+
 #### Playtesting
 
-Having other people play in the scene and gain external feedback on the feel from th agents' behaviours to get next steps for further refinements.
+Having other people play in the scene and gain external feedback on the feel from the agents' behaviours to get next steps for further refinements.
 
 ### Progress Documentation
 
-This will be documented in my Github commits to track what was completed in each commit, any current issues with the implementation and what date this was completed on. My Notion Kanban will also be updated with the progress from these commmits and if any features are completed before/after the expected time in the initial plan.
+This will be documented in my Github commits to track what was completed in each commit, any current issues with the implementation and what date this was completed on. My Notion Kanban will also be updated with the progress from these commmits and if any features are completed before/after the expected time in the initial plan. There is also a Word document (CMP6206-AI-for-Games-Project\Docs\AI Plan.odt) that shows a breakdown of the plan and updated timeline.
 
 ## References
 

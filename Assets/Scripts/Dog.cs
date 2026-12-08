@@ -8,10 +8,14 @@ public class Dog : MonoBehaviour
     // Default facing +x axis 
     private DogState state;
     Pathfinding pathfindingComponent;
+    float lastStateChangeTime;
 
     [Header("Movement")]
-    [SerializeField] private float rotationSpeed = 2.0f;
-    [SerializeField] private float speed = 3.0f;
+     private float rotationSpeed = 2.0f;
+     private float speed = 9.0f;
+     private float minSpeed = 3.0f;
+     private float maxSpeed = 9.0f;
+    [SerializeField] private float distanceToDestinationThreshold = .5f;
 
     [Header("Following Behaviour")]
     [SerializeField] private float distanceBehindPlayer = 2.0f;
@@ -23,15 +27,15 @@ public class Dog : MonoBehaviour
 
     [Header("Wandering Behaviour")]
     Vector3 wanderDestination;
-    [SerializeField] public float distanceToDestinationThreshold = 10.0f;
 
     [Header("Circling Behvaiours")]
-    float circlingRadius= 20f;
-    float circlingRadiusMargin = 5f;
-    bool isApproachingCircle;
-    bool isCircling;
-
-
+    float circlingRadius= 30f;
+    float circlingRadiusMargin = 10f;
+    Vector3 lastCentreOfFlock;
+    Vector3 nextTargetWayPoint;
+    float wayPointCheckDelay = 3f;
+    float lastWayPointCheckTime;
+    bool hasWayPoint = false;
     // Used for pathfinding when following player
 
     /// <summary> Stores when player was last in line of sight </summary>
@@ -78,8 +82,6 @@ public class Dog : MonoBehaviour
                 Sit();
                 break;
             case DogState.WALK_UP:
-                isApproachingCircle = true;
-                isCircling = false;
                 WalkUp();
                 break;
             case DogState.COME_BY:
@@ -111,6 +113,7 @@ public class Dog : MonoBehaviour
     {
         Debug.Log($"State changes from {state} to {_state}");
         state = _state;
+        lastStateChangeTime = Time.time;
     }
     public void FollowPlayer()
     {
@@ -154,15 +157,19 @@ public class Dog : MonoBehaviour
         Pathfind();
     }
 
-    public void Follow(Vector3 _position)
+    public void Follow(Vector3 _targetPos)
     {
-        // Rotate towards position
-        gameObject.transform.rotation = Quaternion.Lerp(gameObject.transform.rotation,
-            Quaternion.LookRotation(_position - transform.position),
-            rotationSpeed * Time.deltaTime);
+        // Only move if far away from target
+        if (Vector3.Distance(gameObject.transform.position, _targetPos) >= distanceToDestinationThreshold)
+        {
+            // Rotate towards position
+            gameObject.transform.rotation = Quaternion.Lerp(gameObject.transform.rotation,
+                Quaternion.LookRotation(_targetPos - transform.position),
+                rotationSpeed * Time.deltaTime);
 
-        // Move towards player
-        gameObject.transform.position += transform.forward * speed * Time.deltaTime;
+            // Move towards player
+            gameObject.transform.position += transform.forward * speed * Time.deltaTime;
+        }
     }
     public void Wander()
     {
@@ -202,27 +209,41 @@ public class Dog : MonoBehaviour
     }
     public void WalkUp()
     {
-        // Find centre of all sheep
-        Vector3 centreOfFlock = SheepFlockManager.Instance.CentreOfFlock();
-
-        float distToCentre = Utilities.CalculateDistanceToPosition(gameObject, centreOfFlock);
-        // Check if close enough to circling radius from centre (not too far away AND not too close)
-        if (distToCentre <= circlingRadius && distToCentre > circlingRadius - circlingRadiusMargin)
-        {
-            Vector3 dirToRadius = (gameObject.transform.position - centreOfFlock).normalized;
-            Vector3 nearestPosOnRadius = centreOfFlock + (dirToRadius * circlingRadius);
-            pathfindingComponent.FindPathFromSelfToPosition(nearestPosOnRadius);
-        }
-        // Traverse towards centre of flock
-        else
-        {
-            pathfindingComponent.FindPathFromSelfToPosition(centreOfFlock);
-        }
-        Pathfind(); // Dog A* pathfind to necessary point
+        // TO DO: Implement behaviour
     }
     public void ComeBy()
     {
-        // TO DO: Implement come by behaviour
+        // Find centre of all sheep
+        lastCentreOfFlock = SheepFlockManager.Instance.CentreOfFlock();
+
+        float distToCentre = Utilities.CalculateDistanceToPosition(gameObject, lastCentreOfFlock);
+        Debug.Log($"Dog dist from centre of flock {distToCentre}");
+
+        Vector3 dirFromCentre = (gameObject.transform.position - lastCentreOfFlock).normalized;
+        dirFromCentre.y = 0;
+        float targetRadius = circlingRadius - (circlingRadiusMargin / 2);
+        Vector3 nearestPosInCirclingArea = lastCentreOfFlock + (dirFromCentre * targetRadius);
+        nearestPosInCirclingArea.y = 0;
+
+        // Check if close enough to circling radius from centre (not too far away AND not too close)
+        if (distToCentre <= circlingRadius && distToCentre > circlingRadius - circlingRadiusMargin)
+        {
+            // Check if new way point needs to be found
+            if (/*Time.time - lastWayPointCheckTime > wayPointCheckDelay ||*/ !hasWayPoint|| Vector3.Distance(gameObject.transform.position, nextTargetWayPoint) <= distanceToDestinationThreshold)
+            {
+                nextTargetWayPoint = pathfindingComponent.NextPointOnCurvePath(lastCentreOfFlock, gameObject.transform.position, targetRadius, 15);
+                lastWayPointCheckTime = Time.time;
+                hasWayPoint = true;
+            }
+            Follow(nextTargetWayPoint);
+        }
+        // Traverse into circling radius
+        else
+        {
+            hasWayPoint= false;
+            pathfindingComponent.FindPathFromSelfToPosition(nearestPosInCirclingArea);
+            Pathfind(); // Dog A* pathfind to necessary point
+        }
     }
     public void Away()
     {
@@ -293,7 +314,22 @@ public class Dog : MonoBehaviour
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.blue;
-        Gizmos.DrawWireSphere(wanderDestination, 0.7f);
+        Gizmos.DrawSphere(wanderDestination, 0.7f);
+
+        if (state == DogState.COME_BY || state == DogState.AWAY) 
+        {
+            // Draw found centre of sheep
+            Gizmos.color = Color.white;
+            Gizmos.DrawSphere(lastCentreOfFlock, 0.7f);
+            Gizmos.DrawSphere(nextTargetWayPoint, 0.7f);
+            Gizmos.DrawLine(gameObject.transform.position, nextTargetWayPoint);
+
+            // Draw min radius for circling
+            Gizmos.DrawWireSphere(lastCentreOfFlock, circlingRadius - circlingRadiusMargin);
+            // Draw max radius for circling
+            Gizmos.DrawWireSphere(lastCentreOfFlock, circlingRadius);
+        }
+
 
         if (Grid.Instance == null || pathfindingComponent.currentPathToFollow == null || pathfindingComponent.currentPathToFollow.Count <= 0)
             return;

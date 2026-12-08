@@ -90,16 +90,17 @@ public class Pathfinding : MonoBehaviour
     /// <param name="_radius"></param>
     /// <param name="_startPos"></param>
     /// <param name="_angleSteps">If circular path was created about centre how many way points would be used</param>
-    public void CreateCurvePathAboutPoint(Vector3 _centrePos, Vector3 _startPos, float _radius = 10, float _angleStep = 45, bool _clockwise = true)
+    public Vector3 NextPointOnCurvePath(Vector3 _centrePos, Vector3 _startPos, float _radius = 10, float _angleStep = 15, bool _clockwise = true)
     {
         Vector3 centreToStartDir = _startPos - _centrePos;
-        float startAngle =Vector3.Angle(Vector3.forward, centreToStartDir); // angle in degrees
+        centreToStartDir.y = 0; // No vertical position
+        float startAngle =Vector3.SignedAngle(Vector3.right, centreToStartDir, Vector3.up); // angle in degrees - guaranteed to be positive
 
+        float nextAngle = _clockwise ? startAngle + _angleStep : startAngle - _angleStep;
+        nextAngle *= Mathf.Deg2Rad; // position calc needs to be done in radians
 
-        float nextAngle = _clockwise ? startAngle + _angleStep: startAngle - _angleStep;
-
-        Vector3 nextWayPointPos = new Vector3(_radius * Mathf.Cos(nextAngle), 0, _radius * Mathf.Sin(nextAngle));
-
-        FindPath(_startPos, nextWayPointPos);
+        Vector3 nextWayPointPos = _centrePos + new Vector3(_radius * Mathf.Cos(nextAngle), 0, _radius * Mathf.Sin(nextAngle));
+        return nextWayPointPos;
+        //FindPath(_startPos, nextWayPointPos);
     }
 }
