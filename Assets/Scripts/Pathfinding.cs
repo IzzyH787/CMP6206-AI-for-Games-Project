@@ -101,6 +101,5 @@ public class Pathfinding : MonoBehaviour
 
         Vector3 nextWayPointPos = _centrePos + new Vector3(_radius * Mathf.Cos(nextAngle), 0, _radius * Mathf.Sin(nextAngle));
         return nextWayPointPos;
-        //FindPath(_startPos, nextWayPointPos);
     }
 }

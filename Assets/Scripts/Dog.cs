@@ -24,6 +24,8 @@ public class Dog : MonoBehaviour
     private float lastCommandTime = 0.0f;
     [SerializeField] private float commandDuration = 30.0f;
     [SerializeField] private float idleTimeUntilSleep = 1000.0f;
+    /// <summary> Prevent player spamming commands </summary>
+    private float commandDelay = 1f;
 
     [Header("Wandering Behaviour")]
     Vector3 wanderDestination;
@@ -33,9 +35,10 @@ public class Dog : MonoBehaviour
     float circlingRadiusMargin = 10f;
     Vector3 lastCentreOfFlock;
     Vector3 nextTargetWayPoint;
-    float wayPointCheckDelay = 3f;
-    float lastWayPointCheckTime;
+    bool isCircling;
     bool hasWayPoint = false;
+    float angleStep = 15;
+    bool commandFirstFrame = false; 
     // Used for pathfinding when following player
 
     /// <summary> Stores when player was last in line of sight </summary>
@@ -114,6 +117,9 @@ public class Dog : MonoBehaviour
         Debug.Log($"State changes from {state} to {_state}");
         state = _state;
         lastStateChangeTime = Time.time;
+
+        if (_state == DogState.COME_BY || _state == DogState.AWAY)
+            commandFirstFrame = true;
     }
     public void FollowPlayer()
     {
@@ -184,6 +190,9 @@ public class Dog : MonoBehaviour
         Pathfind();
     }
 
+    /// <summary>
+    /// Performs A* pathfinding with last found path
+    /// </summary>
     public void Pathfind()
     {
         // Check path has been found
@@ -213,41 +222,76 @@ public class Dog : MonoBehaviour
     }
     public void ComeBy()
     {
+        // Reset properties on each commmand
+        if (commandFirstFrame)
+        {
+            commandFirstFrame = false;
+
+            isCircling = false;
+            hasWayPoint = false;
+        }
         // Find centre of all sheep
         lastCentreOfFlock = SheepFlockManager.Instance.CentreOfFlock();
 
         float distToCentre = Utilities.CalculateDistanceToPosition(gameObject, lastCentreOfFlock);
         Debug.Log($"Dog dist from centre of flock {distToCentre}");
-
-        Vector3 dirFromCentre = (gameObject.transform.position - lastCentreOfFlock).normalized;
-        dirFromCentre.y = 0;
         float targetRadius = circlingRadius - (circlingRadiusMargin / 2);
-        Vector3 nearestPosInCirclingArea = lastCentreOfFlock + (dirFromCentre * targetRadius);
-        nearestPosInCirclingArea.y = 0;
 
-        // Check if close enough to circling radius from centre (not too far away AND not too close)
-        if (distToCentre <= circlingRadius && distToCentre > circlingRadius - circlingRadiusMargin)
+        Vector3 dirFromCentre = (gameObject.transform.position - lastCentreOfFlock);
+        // Prevent zero direction if dog already at centre
+        if (dirFromCentre.sqrMagnitude < 0.001f)
+            dirFromCentre = Vector3.right;
+
+        dirFromCentre.y = 0;
+        dirFromCentre.Normalize();
+
+        if (isCircling)
         {
-            // Check if new way point needs to be found
-            if (/*Time.time - lastWayPointCheckTime > wayPointCheckDelay ||*/ !hasWayPoint|| Vector3.Distance(gameObject.transform.position, nextTargetWayPoint) <= distanceToDestinationThreshold)
-            {
-                nextTargetWayPoint = pathfindingComponent.NextPointOnCurvePath(lastCentreOfFlock, gameObject.transform.position, targetRadius, 15);
-                lastWayPointCheckTime = Time.time;
-                hasWayPoint = true;
+            // If has way point and close enough OR not have waypoint - find new waypoint
+            if (Vector3.Distance(transform.position, nextTargetWayPoint) <= distanceToDestinationThreshold || !hasWayPoint)
+            { 
+                GetNextWayPoint(targetRadius, angleStep);
             }
-            Follow(nextTargetWayPoint);
+            // Else - has waypoint or not close enough - move towards waypoint
+            else
+            {
+                Follow(nextTargetWayPoint);
+            }
         }
-        // Traverse into circling radius
+        // Not circling
         else
         {
-            hasWayPoint= false;
-            pathfindingComponent.FindPathFromSelfToPosition(nearestPosInCirclingArea);
-            Pathfind(); // Dog A* pathfind to necessary point
+            Vector3 nearestPosInCirclingArea = lastCentreOfFlock + (dirFromCentre * targetRadius);
+            nearestPosInCirclingArea.y = transform.position.y; // Prevent y difference
+
+            // Is now in radius to start circling?
+            //if (distToCentre <= circlingRadius && distToCentre > circlingRadius - circlingRadiusMargin)
+            if(Vector3.Distance(transform.position, nearestPosInCirclingArea) <= distanceToDestinationThreshold)
+            {
+                isCircling = true;
+                hasWayPoint = false;
+                GetNextWayPoint(targetRadius, 15);
+            }
+            else
+            {
+                pathfindingComponent.FindPathFromSelfToPosition(nearestPosInCirclingArea);
+                Pathfind();
+            }
         }
+    }
+
+    public void GetNextWayPoint(float _radius, float _angleStep)
+    {
+        nextTargetWayPoint = pathfindingComponent.NextPointOnCurvePath(lastCentreOfFlock, gameObject.transform.position, _radius, _angleStep);
+        hasWayPoint = true;
     }
     public void Away()
     {
         // TO DO: Implement away behaviour
+    }
+    public bool IfCommandDelayPassed()
+    {
+        return Time.time - lastCommandTime >= commandDelay;
     }
     public void UpdateCommandTime()
     {
@@ -282,28 +326,44 @@ public class Dog : MonoBehaviour
         else if (PlayerCommands.HereCommandGiven)
             OnHere();
     }
+
     public void OnComeBy()
     {
+        if (!IfCommandDelayPassed())
+            return;
+
         UpdateCommandTime();
         UpdateState(DogState.COME_BY);
     }
     public void OnAway()
     {
+        if (!IfCommandDelayPassed())
+            return;
+
         UpdateCommandTime();
         UpdateState(DogState.AWAY);
     }
     public void OnWalkUp()
     {
+        if (!IfCommandDelayPassed())
+            return;
+
         UpdateCommandTime();
         UpdateState(DogState.WALK_UP);
     }
     public void OnSit()
     {
+        if (!IfCommandDelayPassed())
+            return;
+
         UpdateCommandTime();
         UpdateState(DogState.SIT);
     }
     public void OnHere()
     {
+        if (!IfCommandDelayPassed())
+            return;
+
         lastHereCommandTime = Time.time;
         lastHereCallNode = Grid.Instance.NodeFromGameObject(Player.Instance.gameObject);
 
