@@ -218,7 +218,12 @@ public class Dog : MonoBehaviour
     }
     public void WalkUp()
     {
-        // TO DO: Implement behaviour
+        // Get next walkable node in front of dog
+
+        // Path find to it
+        // Move towards facing direction
+        gameObject.transform.position += transform.forward * speed * Time.deltaTime;
+
     }
     public void ComeBy()
     {

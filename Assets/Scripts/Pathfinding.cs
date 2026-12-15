@@ -102,4 +102,17 @@ public class Pathfinding : MonoBehaviour
         Vector3 nextWayPointPos = _centrePos + new Vector3(_radius * Mathf.Cos(nextAngle), 0, _radius * Mathf.Sin(nextAngle));
         return nextWayPointPos;
     }
+
+    public Node nextNodeInFront()
+    {
+        Node currentNode = Grid.Instance.NodeFromGameObject(gameObject);
+        Node nextNode = currentNode;
+        int iterations = 1;
+        while (nextNode == currentNode)
+        {
+            nextNode = Grid.Instance.NodeFromWorldPoint(transform.position + (transform.forward.normalized * ((Grid.Instance.nodeDiameter / 2) * iterations)));
+            iterations++;
+        }
+        return nextNode;
+    }
 }
