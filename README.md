@@ -114,9 +114,10 @@ This will be documented in my Github commits to track what was completed in each
 - [Wolf](https://poly.pizza/m/P1gU3Qkr9r) by [Quaternius](https://poly.pizza/u/Quaternius) - CC0 License
 - [Husky](https://poly.pizza/m/wcWiuEqwzq) by [Quaternius](https://poly.pizza/u/Quaternius) - CC0 License
 - [Bird](https://poly.pizza/m/8Ph79kHbt9s) by [Poly by Google](https://poly.pizza/u/Poly%20by%20Google) [[CC-BY](https://creativecommons.org/licenses/by/3.0/)] via Poly Pizza - Can be used in commercial project as long as this text is included
+- [Fence](https://poly.pizza/m/e02PFKKhbr) by [Quaternius](https://poly.pizza/u/Quaternius) - CC0 License
 - [Grass Texture](https://www.magnific.com/free-vector/green-abstract-shapes-pattern_852278.htm#fromView=keyword&page=1&position=4&uuid=144e49d5-8826-40c7-b455-ae5671cbead4&track=ais_hybrid&query=Cartoon+grass+texture) - Designed by Dotstudio / Freepik (free to use for commercial use)
 - [First Person Character Controller](https://assetstore.unity.com/packages/p/first-person-third-person-character-controllers-196526) by unity Technologies
-- [Icons](https://kenney.nl/assets/game-icons)
+
 
 ### Tutorials
 

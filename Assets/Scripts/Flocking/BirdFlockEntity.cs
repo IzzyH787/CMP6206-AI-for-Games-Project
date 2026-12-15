@@ -91,9 +91,9 @@ public class BirdFlockEntity : MonoBehaviour
 
     public bool ShouldTurn()
     {
-        // Turning true if bird too far from player OR too low in sky
+        // Turning true if bird too far from player OR too low in sky OR too high in sky
         turning = (Vector3.Distance(transform.position, Player.Instance.transform.position) >= BirdGlobalFlock.airSize ||
-            transform.position.y <= BirdGlobalFlock.minHeight);
+            transform.position.y <= BirdGlobalFlock.minHeight || transform.position.y >= BirdGlobalFlock.maxHeight);
 
         return turning;
     }

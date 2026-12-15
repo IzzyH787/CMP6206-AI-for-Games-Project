@@ -4,7 +4,8 @@ public class BirdGlobalFlock : MonoBehaviour
 {
     [Header("Set Values")]
     public static int airSize = 100;
-    public static float minHeight = 20f;
+    public static float minHeight = 10f;
+    public static float maxHeight = 20f;
     static int numBirds = 700;
 
     [Header("Scene Values")]
@@ -54,7 +55,7 @@ public class BirdGlobalFlock : MonoBehaviour
         Vector3 playerPosition = Player.Instance.gameObject.transform.position;
         return new Vector3(
             Random.Range(playerPosition.x - airSize, playerPosition.x + airSize),
-            Random.Range(playerPosition.y + minHeight, playerPosition.y + airSize),
+            Random.Range(playerPosition.y + minHeight, playerPosition.y + maxHeight),
             Random.Range(playerPosition.z - airSize, playerPosition.z + airSize)
             );
     }
