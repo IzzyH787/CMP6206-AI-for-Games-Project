@@ -34,6 +34,7 @@ public class Dog : MonoBehaviour
     float circlingRadius= 30f;
     float circlingRadiusMargin = 10f;
     Vector3 lastCentreOfFlock;
+    Vector3 circlingCentre;
     Vector3 nextTargetWayPoint;
     bool isCircling;
     bool hasWayPoint = false;
@@ -269,14 +270,12 @@ public class Dog : MonoBehaviour
         {
             // If has way point and close enough OR not have waypoint - find new waypoint
             if (Vector3.Distance(transform.position, nextTargetWayPoint) <= distanceToDestinationThreshold || !hasWayPoint)
-            { 
-                GetNextWayPoint(targetRadius, angleStep);
-            }
-            // Else - has waypoint or not close enough - move towards waypoint
-            else
             {
-                Follow(nextTargetWayPoint);
-            }
+                Debug.Log($"New way point needed, dist: {Vector3.Distance(transform.position, nextTargetWayPoint)}");
+                GetNextWayPoint(targetRadius, angleStep);
+            }    
+            Debug.Log("Navigating to way point");
+            Follow(nextTargetWayPoint);    
         }
         // Not circling
         else
@@ -284,16 +283,19 @@ public class Dog : MonoBehaviour
             Vector3 nearestPosInCirclingArea = lastCentreOfFlock + (dirFromCentre * targetRadius);
             nearestPosInCirclingArea.y = transform.position.y; // Prevent y difference
 
-            // Is now in radius to start circling?
-            //if (distToCentre <= circlingRadius && distToCentre > circlingRadius - circlingRadiusMargin)
+            // If now near point in radius to start circling
             if(Vector3.Distance(transform.position, nearestPosInCirclingArea) <= distanceToDestinationThreshold)
             {
+                Debug.Log("Starting circling");
                 isCircling = true;
+                circlingCentre = lastCentreOfFlock;
                 hasWayPoint = false;
                 GetNextWayPoint(targetRadius, 15);
             }
+            // Pathfind to nearest point in radius to start curcling
             else
             {
+                Debug.Log("Navigating to circling radius");
                 pathfindingComponent.FindPathFromSelfToPosition(nearestPosInCirclingArea);
                 Pathfind();
             }
@@ -302,7 +304,12 @@ public class Dog : MonoBehaviour
 
     public void GetNextWayPoint(float _radius, float _angleStep)
     {
-        nextTargetWayPoint = pathfindingComponent.NextPointOnCurvePath(lastCentreOfFlock, gameObject.transform.position, _radius, _angleStep);
+        if (hasWayPoint)
+            nextTargetWayPoint = pathfindingComponent.NextPointOnCurvePath(circlingCentre, gameObject.transform.position, _radius, _angleStep);
+        // Use current waypoint to find next one
+        else
+            nextTargetWayPoint = pathfindingComponent.NextPointOnCurvePath(circlingCentre, nextTargetWayPoint, _radius, _angleStep);
+
         hasWayPoint = true;
     }
     public void Away()
@@ -408,6 +415,12 @@ public class Dog : MonoBehaviour
             Gizmos.DrawWireSphere(lastCentreOfFlock, circlingRadius - circlingRadiusMargin);
             // Draw max radius for circling
             Gizmos.DrawWireSphere(lastCentreOfFlock, circlingRadius);
+
+            // Draw circling properties
+            Gizmos.color = Color.purple;
+            Gizmos.DrawSphere(circlingCentre, 0.7f);
+            Gizmos.DrawLine(circlingCentre, transform.position);
+            Gizmos.DrawLine(circlingCentre, nextTargetWayPoint);
         }
 
 

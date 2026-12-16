@@ -583,7 +583,7 @@ MonoBehaviour:
   distanceBehindPlayer: 2
   commandDuration: 10
   idleTimeUntilSleep: 1000
-  timeConfusedUntilWander: 0
+  timeConfusedUntilWander: 5
 --- !u!65 &782455178
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1584,6 +1584,10 @@ PrefabInstance:
     - target: {fileID: 7940537506112416761, guid: 91ee90082a716734eb70c128ba911cac, type: 3}
       propertyPath: rotationSpeed
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7940537506112416761, guid: 91ee90082a716734eb70c128ba911cac, type: 3}
+      propertyPath: timeConfusedUntilWander
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7940537506112416761, guid: 91ee90082a716734eb70c128ba911cac, type: 3}
       propertyPath: distanceToDestinationThreshold

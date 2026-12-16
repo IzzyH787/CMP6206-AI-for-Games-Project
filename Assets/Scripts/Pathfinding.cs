@@ -92,15 +92,20 @@ public class Pathfinding : MonoBehaviour
     /// <param name="_angleSteps">If circular path was created about centre how many way points would be used</param>
     public Vector3 NextPointOnCurvePath(Vector3 _centrePos, Vector3 _startPos, float _radius = 10, float _angleStep = 15, bool _clockwise = true)
     {
-        Vector3 centreToStartDir = _startPos - _centrePos;
+        /*Vector3 centreToStartDir = _startPos - _centrePos;
         centreToStartDir.y = 0; // No vertical position
-        float startAngle =Vector3.SignedAngle(Vector3.right, centreToStartDir, Vector3.up); // angle in degrees - guaranteed to be positive
+        //float startAngle = Vector3.SignedAngle(Vector3.right, centreToStartDir, Vector3.up); // angle in degrees - guaranteed to be positive
 
         float nextAngle = _clockwise ? startAngle + _angleStep : startAngle - _angleStep;
         nextAngle *= Mathf.Deg2Rad; // position calc needs to be done in radians
 
         Vector3 nextWayPointPos = _centrePos + new Vector3(_radius * Mathf.Cos(nextAngle), 0, _radius * Mathf.Sin(nextAngle));
-        return nextWayPointPos;
+        return nextWayPointPos;*/
+
+        Vector3 centreToObject = _startPos - _centrePos;
+        Vector3 centreToWayPoint = _clockwise ? Quaternion.AngleAxis(_angleStep, Vector3.up) * centreToObject : Quaternion.AngleAxis(-_angleStep, Vector3.up) * centreToObject;
+        Vector3 wayPoint = centreToWayPoint + _centrePos;
+        return wayPoint;
     }
 
     public Node nextNodeInFront()
