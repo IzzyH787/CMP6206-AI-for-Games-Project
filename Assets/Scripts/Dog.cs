@@ -67,6 +67,7 @@ public class Dog : MonoBehaviour
         CheckForCommands();
         UpdateIfCanSeePlayer();
 
+        Debug.Log($"Current dog state: {state}");
         switch (state)
         {
             case DogState.WANDERING:
@@ -162,12 +163,17 @@ public class Dog : MonoBehaviour
 
         Pathfind();
     }
-
-    public void Follow(Vector3 _targetPos)
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="_targetPos"></param>
+    /// <param name="_needToCheckDist">If true, dog will stop following position if close enough. Should be false for nodes</param>
+    public void Follow(Vector3 _targetPos, bool _ignoreDistCheck = false)
     {
-        // Only move if far away from target
-        if (Vector3.Distance(gameObject.transform.position, _targetPos) >= distanceToDestinationThreshold)
+        // Only move if far away from target || or dist check can be ignored
+        if (Vector3.Distance(gameObject.transform.position, _targetPos) >= distanceToDestinationThreshold || _ignoreDistCheck)
         {
+            Debug.Log($"Following {_targetPos}");
             // Rotate towards position
             gameObject.transform.rotation = Quaternion.Lerp(gameObject.transform.rotation,
                 Quaternion.LookRotation(_targetPos - transform.position),
@@ -199,14 +205,23 @@ public class Dog : MonoBehaviour
         if (pathfindingComponent.currentPathToFollow.Count <= 0)
             return; // No path found so skip tracking this frame
 
+        Debug.Log("Path found, navigating to next node");
         // Check if dog is currently on next node in path if so remove node
         if (Grid.Instance.NodeFromGameObject(gameObject) == pathfindingComponent.currentPathToFollow[0])
         {
             pathfindingComponent.currentPathToFollow.RemoveAt(0);
         }
 
-        // Navigate towrds next node
-        Follow(pathfindingComponent.currentPathToFollow[0].worldPosition);
+        // VCheck there are still nodes in path - prevent null reference
+        if (pathfindingComponent.currentPathToFollow.Count > 0) 
+        {
+            // Navigate towards next node
+            Follow(pathfindingComponent.currentPathToFollow[0].worldPosition, true);
+        }
+        else
+        {
+            Debug.Log("No nodes left in path, dog must be at target");
+        }
     }
     public void Sleep()
     {
