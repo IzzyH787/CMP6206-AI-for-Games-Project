@@ -1,11 +1,14 @@
+using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class SheepFlockManager : MonoBehaviour
 {
     public static SheepFlockManager Instance; 
 
     [Header("Set Values")]
-
+    const string kPredatorTag = "Predator";
     static int numSheep = 46;
     public Transform minBounds;
     public Transform maxBounds;
@@ -15,7 +18,7 @@ public class SheepFlockManager : MonoBehaviour
 
     [Header("Object References")]
     public GameObject sheepPrefab;
-    public GameObject predator; // TO DO: Add support for multiple predators in scene
+    public List<GameObject> predators = new List<GameObject>();
 
     private void Awake()
     {
@@ -23,7 +26,16 @@ public class SheepFlockManager : MonoBehaviour
     }
     void Start()
     {
+        FindAllPredators();
         SpawnSheep();
+    }
+    void FindAllPredators()
+    {
+        predators.Clear();
+        foreach (GameObject _predator in GameObject.FindGameObjectsWithTag(kPredatorTag))
+        {
+            predators.Add(_predator);
+        }
     }
 
     public void SpawnSheep()

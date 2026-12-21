@@ -366,7 +366,7 @@ MonoBehaviour:
   maxBounds: {fileID: 1337674754}
   sheepInScene: []
   sheepPrefab: {fileID: 4829883205069400389, guid: 41623179072edbb4eb1bbad859b84191, type: 3}
-  predator: {fileID: 782455170}
+  predators: []
 --- !u!4 &382705765
 Transform:
   m_ObjectHideFlags: 0
@@ -522,7 +522,7 @@ GameObject:
   - component: {fileID: 782455181}
   m_Layer: 6
   m_Name: Dog
-  m_TagString: Untagged
+  m_TagString: Predator
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -638,7 +638,7 @@ GameObject:
   - component: {fileID: 820590913}
   m_Layer: 0
   m_Name: Wolf
-  m_TagString: Untagged
+  m_TagString: Predator
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1580,6 +1580,10 @@ PrefabInstance:
     - target: {fileID: 7235961555261061187, guid: 91ee90082a716734eb70c128ba911cac, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7235961555261061187, guid: 91ee90082a716734eb70c128ba911cac, type: 3}
+      propertyPath: m_TagString
+      value: Predator
       objectReference: {fileID: 0}
     - target: {fileID: 7940537506112416761, guid: 91ee90082a716734eb70c128ba911cac, type: 3}
       propertyPath: rotationSpeed

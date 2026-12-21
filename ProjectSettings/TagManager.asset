@@ -6,6 +6,7 @@ TagManager:
   tags:
   - CinemachineTarget
   - Sheep
+  - Predator
   layers:
   - Default
   - TransparentFX

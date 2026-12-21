@@ -47,10 +47,26 @@ public class Sheep : MonoBehaviour
         rb.linearVelocity = new Vector3(movement.x, rb.linearVelocity.y, movement.z);
     }
 
+    private GameObject nearestPredator()
+    {
+        GameObject nearest = new GameObject();
+        float smallestDist = float.MaxValue;
+        foreach (GameObject _predator in SheepFlockManager.Instance.predators)
+        {
+            float dist = Vector3.Distance(_predator.transform.position, gameObject.transform.position);
+            if (dist < smallestDist)
+            {
+                smallestDist = dist;
+                nearest = _predator;
+            }
+        }
+        return nearest;
+    }
+
     // Algorithm from paper: https://www.diva-portal.org/smash/get/diva2:675990/FULLTEXT01.pdf
     private float predatorMultiplier()
     {
-        float distToPredator = Vector3.Distance(gameObject.transform.position, SheepFlockManager.Instance.predator.transform.position);
+        float distToPredator = Vector3.Distance(gameObject.transform.position, nearestPredator().transform.position);
         return ((1 / Mathf.PI) * Mathf.Atan((flightZoneRadius - distToPredator) / 20f)) + 0.5f;
     }
     private float cohesionMultiplier()
@@ -139,7 +155,7 @@ public class Sheep : MonoBehaviour
     {
         // Algorithm from paper section 3.1.6: https://www.diva-portal.org/smash/get/diva2:675990/FULLTEXT01.pdf
         Vector3 sp = gameObject.transform.position;
-        Vector3 pp = SheepFlockManager.Instance.predator.transform.position;
+        Vector3 pp = nearestPredator().transform.position;
 
         float magnitude = Vector3.Magnitude(sp - pp);
 
