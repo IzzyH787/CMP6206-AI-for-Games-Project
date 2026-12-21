@@ -14,11 +14,12 @@ public class SheepFlockManager : MonoBehaviour
     public Transform maxBounds;
 
     [Header("Scene Values")]
-    public GameObject[] sheepInScene;
+    public List<GameObject> sheepInScene = new List<GameObject>();
+    public List<GameObject> deadSheep = new List<GameObject>();
+    public List<GameObject> predators = new List<GameObject>();
 
     [Header("Object References")]
     public GameObject sheepPrefab;
-    public List<GameObject> predators = new List<GameObject>();
 
     private void Awake()
     {
@@ -40,16 +41,14 @@ public class SheepFlockManager : MonoBehaviour
 
     public void SpawnSheep()
     {
-        sheepInScene = new GameObject[numSheep];
-
         for (int i = 0; i < numSheep; i++)
         {
 
             // Spawn sheep
-            sheepInScene[i] = (GameObject)Instantiate(
+            sheepInScene.Add((GameObject)Instantiate(
                 sheepPrefab,
                 RandomPositionInField(),
-                Quaternion.LookRotation(new Vector3(Random.Range(-1, 1), 0, Random.Range(-1, 1))));
+                Quaternion.LookRotation(new Vector3(Random.Range(-1, 1), 0, Random.Range(-1, 1)))));
         }
     }
 

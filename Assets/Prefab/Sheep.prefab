@@ -68,20 +68,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 221fa080e77ab054c9d6ee0d812f28ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sheep
-  minSpeed: 0
-  maxWalkSpeed: 3
-  maxRunSpeed: 7
-  rotationSpeed: 30
-  alignmentThreshold: 10
-  flightZoneRadius: 12
-  separationThreshold: 6
-  baseCohesionMultiplier: 1
-  baseAlignmentMultiplier: 1
-  baseSeparationMultiplier: 1
-  baseEscapeMultiplier: 1
-  predatorCohesionMultiplier: 1
-  predatorAlignmentMultiplier: 1
-  predatorSeparationMultiplier: 1
 --- !u!54 &7335414054194042212
 Rigidbody:
   m_ObjectHideFlags: 0

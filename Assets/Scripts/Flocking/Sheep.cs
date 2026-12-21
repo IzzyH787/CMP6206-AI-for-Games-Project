@@ -1,28 +1,32 @@
+using System.Collections;
 using UnityEngine;
 
 public class Sheep : MonoBehaviour
 {
     [Header("Movement")]
-    public float minSpeed = 0f;
-    public float maxWalkSpeed = 3f;
-    public float maxRunSpeed = 7f;
+    float minSpeed = 0f;
+    float maxWalkSpeed = 3f;
+    float maxRunSpeed = 7f;
 
-    public float rotationSpeed = 30f;
+    float rotationSpeed = 30f;
 
+    [Header("Properties")]
+    SheepState state = SheepState.ALIVE;
+    float deathDelay = 2f;
     [Header("Detection")]
-    public float alignmentThreshold = 10f;
-    public float flightZoneRadius = 12f;
-    public float separationThreshold = 6f;
+    float alignmentThreshold = 10f;
+    float flightZoneRadius = 12f;
+    float separationThreshold = 6f;
 
     [Header("Multipliers")]
-    public float baseCohesionMultiplier = 1;
-    public float baseAlignmentMultiplier = .3f;
-    public float baseSeparationMultiplier = .7f;
-    public float baseEscapeMultiplier = 1;
+    float baseCohesionMultiplier = 1;
+    float baseAlignmentMultiplier = .3f;
+    float baseSeparationMultiplier = .7f;
+    float baseEscapeMultiplier = 1;
 
-    public float predatorCohesionMultiplier = 1;
-    public float predatorAlignmentMultiplier = .2f;
-    public float predatorSeparationMultiplier = .4f;
+    float predatorCohesionMultiplier = 1;
+    float predatorAlignmentMultiplier = .2f;
+    float predatorSeparationMultiplier = .4f;
 
     [Header("Components")]
     private Rigidbody rb;
@@ -34,6 +38,10 @@ public class Sheep : MonoBehaviour
 
     private void FixedUpdate()
     {
+        // Skip if sheep dead
+        if (state == SheepState.DEAD)
+            return; 
+
         Vector3 movement = MoveVector();
 
         // Rotate towards position
@@ -45,6 +53,11 @@ public class Sheep : MonoBehaviour
         movement *= Random.Range(0.8f, 1.2f);
         // Set velocity of sheep 
         rb.linearVelocity = new Vector3(movement.x, rb.linearVelocity.y, movement.z);
+
+        if (Time.time > 1f && state != SheepState.DEAD)
+        {
+            UpdateState(SheepState.DEAD);
+        }
     }
 
     private GameObject nearestPredator()
@@ -179,4 +192,29 @@ public class Sheep : MonoBehaviour
         float epsilon = 0.1f; // Small value used to avoid divide by 0, when x = 0
         return Mathf.Pow(( (_distanceBetweenObjects / _softnessFactor) + epsilon ), -2);
     }
+
+    public void UpdateState(SheepState _state)
+    {
+        state = _state;
+        if (state == SheepState.DEAD)
+            StartCoroutine(HandleDeath());
+
+    }
+    public IEnumerator HandleDeath()
+    {
+        if (SheepFlockManager.Instance.sheepInScene.Contains(gameObject))
+        {
+            SheepFlockManager.Instance.sheepInScene.Remove(gameObject);
+        }
+        gameObject.transform.Rotate(0, 0, 90);
+
+        yield return new WaitForSeconds(deathDelay); // Wait for some time before deleting object
+        Destroy(gameObject);
+    }
+}
+
+public enum SheepState
+{
+    ALIVE,
+    DEAD
 }
