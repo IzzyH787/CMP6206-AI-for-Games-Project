@@ -416,11 +416,15 @@ public class Dog : MonoBehaviour
             // Draw max radius for circling
             Gizmos.DrawWireSphere(lastCentreOfFlock, circlingRadius);
 
-            // Draw circling properties
-            Gizmos.color = Color.purple;
-            Gizmos.DrawSphere(circlingCentre, 0.7f);
-            Gizmos.DrawLine(circlingCentre, transform.position);
-            Gizmos.DrawLine(circlingCentre, nextTargetWayPoint);
+            if (isCircling)
+            {
+                // Draw circling properties
+                Gizmos.color = Color.purple;
+                Gizmos.DrawSphere(circlingCentre, 0.7f);
+                Gizmos.DrawLine(circlingCentre, transform.position);
+                Gizmos.DrawLine(circlingCentre, nextTargetWayPoint);
+            }
+            
         }
 
 
