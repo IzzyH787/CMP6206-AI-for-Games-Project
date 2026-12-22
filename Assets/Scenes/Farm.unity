@@ -138,7 +138,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0fea10f5807589640ad456a84b84806d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0fea10f5807589640ad456a84b84806d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -626,6 +626,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fdee2977bf9019b40b835e8031e57fd3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pathfinding
+  pathColor: {r: 0, g: 0.15550995, b: 1, a: 0}
 --- !u!1 &820590907
 GameObject:
   m_ObjectHideFlags: 0
@@ -654,7 +655,7 @@ Transform:
   m_GameObject: {fileID: 820590907}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.2, y: -1.08, z: -7.44}
+  m_LocalPosition: {x: -1.2, y: 0, z: -7.44}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -754,8 +755,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 2.6022446, z: 4.8379345}
-  m_Center: {x: 0, y: 1.3227834, z: 0.074522495}
+  m_Size: {x: 1, y: 2.6991525, z: 4.8379345}
+  m_Center: {x: 0, y: 0.30665797, z: 0.074522495}
 --- !u!114 &820590914
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -768,6 +769,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fdee2977bf9019b40b835e8031e57fd3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pathfinding
+  pathColor: {r: 0.5624156, g: 0, b: 1, a: 0}
 --- !u!4 &891028895 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 123483766868881113, guid: ae33ef2042239d341b3ef5c7e9d5e37f, type: 3}

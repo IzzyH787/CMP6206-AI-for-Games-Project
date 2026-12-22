@@ -5,6 +5,7 @@ public class Pathfinding : MonoBehaviour
 {
     //public Transform seeker, target;
     public List<Node> currentPathToFollow;
+    public Color pathColor;
 
     public void FindPathFromSelfToObject(GameObject _obj)
     {
@@ -160,5 +161,17 @@ public class Pathfinding : MonoBehaviour
         // Move towards player
         gameObject.transform.position += transform.forward * _speed * Time.deltaTime;
         
+    }
+
+    private void OnDrawGizmos()
+    {
+        if (currentPathToFollow == null)
+            return;
+
+        foreach (Node node in currentPathToFollow)
+        {
+            Gizmos.color = pathColor != null ? pathColor : Color.blue; // Null check
+            Gizmos.DrawCube(node.worldPosition, Vector3.one * (WorldGrid.Instance.nodeDiameter - 0.1f)); // Draws cubes for each node in grid (-.1 to give small gap in gizmos drawn
+        }
     }
 }

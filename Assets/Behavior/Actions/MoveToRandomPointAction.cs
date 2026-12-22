@@ -11,23 +11,19 @@ public partial class MoveToRandomPointAction : Action
 {
     [SerializeReference] public BlackboardVariable<GameObject> Self;
     [SerializeReference] public BlackboardVariable<Pathfinding> pathfindingComponent;
-    [SerializeReference] public BlackboardVariable<Transform> minBounds;
-    [SerializeReference] public BlackboardVariable<Transform> maxBounds;
+/*    [SerializeReference] public BlackboardVariable<Transform> minBounds;
+    [SerializeReference] public BlackboardVariable<Transform> maxBounds;*/
     [SerializeReference] public BlackboardVariable<float> distThreshold;
     [SerializeReference] public BlackboardVariable<float> speed;
-    [SerializeReference] public BlackboardVariable<float> rotationSpeed
-        ;
+    [SerializeReference] public BlackboardVariable<float> rotationSpeed;
 
     Vector3 targetPos;
     protected override Status OnStart()
     {
-        if (minBounds.Value == null || maxBounds.Value == null || pathfindingComponent == null)
+        if (/*minBounds.Value == null || maxBounds.Value == null ||*/ pathfindingComponent == null)
             return Status.Failure;
 
-        targetPos = new Vector3(
-            Random.Range(minBounds.Value.position.x, maxBounds.Value.position.x), 
-            0, 
-            Random.Range(minBounds.Value.position.z, maxBounds.Value.position.z));
+        targetPos = Utilities.RandomWalkablePosition();
 
         pathfindingComponent.Value.FindPathFromSelfToPosition(targetPos);
 

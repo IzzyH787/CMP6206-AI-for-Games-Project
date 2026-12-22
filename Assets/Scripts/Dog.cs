@@ -68,7 +68,7 @@ public class Dog : MonoBehaviour
         CheckForCommands();
         UpdateIfCanSeePlayer();
 
-        Debug.Log($"Current dog state: {state}");
+        //Debug.Log($"Current dog state: {state}");
         switch (state)
         {
             case DogState.WANDERING:
@@ -116,7 +116,7 @@ public class Dog : MonoBehaviour
 
     public void UpdateState(DogState _state)
     {
-        Debug.Log($"State changes from {state} to {_state}");
+        //Debug.Log($"State changes from {state} to {_state}");
         state = _state;
         lastStateChangeTime = Time.time;
 
@@ -132,12 +132,12 @@ public class Dog : MonoBehaviour
         // Check if player is currently in line of sight
         if (gameObject.GetComponent<AISensor>().IsInSight(Player.Instance.gameObject, false))
         {
-            Debug.Log("Can see player");
+            //Debug.Log("Can see player");
             pathfindingComponent.FindPathFromSelfToObject(Player.Instance.gameObject);
         }
         else
         {
-            Debug.Log("Cant see player");
+            //Debug.Log("Cant see player");
             // Check if dog has seen player since command was given
             if (lastHereCommandTime > lastTimePlayerSeen)
             {
@@ -174,7 +174,7 @@ public class Dog : MonoBehaviour
         // Only move if far away from target || or dist check can be ignored
         if (Vector3.Distance(gameObject.transform.position, _targetPos) >= distanceToDestinationThreshold || _ignoreDistCheck)
         {
-            Debug.Log($"Following {_targetPos}");
+            //Debug.Log($"Following {_targetPos}");
             // Rotate towards position
             gameObject.transform.rotation = Quaternion.Lerp(gameObject.transform.rotation,
                 Quaternion.LookRotation(_targetPos - transform.position),
@@ -227,7 +227,7 @@ public class Dog : MonoBehaviour
         lastCentreOfFlock = SheepFlockManager.Instance.CentreOfFlock();
 
         float distToCentre = Utilities.CalculateDistanceToPosition(gameObject, lastCentreOfFlock);
-        Debug.Log($"Dog dist from centre of flock {distToCentre}");
+        //Debug.Log($"Dog dist from centre of flock {distToCentre}");
         float targetRadius = circlingRadius - (circlingRadiusMargin / 2);
 
         Vector3 dirFromCentre = (gameObject.transform.position - lastCentreOfFlock);
@@ -243,10 +243,10 @@ public class Dog : MonoBehaviour
             // If has way point and close enough OR not have waypoint - find new waypoint
             if (Vector3.Distance(transform.position, nextTargetWayPoint) <= distanceToDestinationThreshold || !hasWayPoint)
             {
-                Debug.Log($"New way point needed, dist: {Vector3.Distance(transform.position, nextTargetWayPoint)}");
+                //Debug.Log($"New way point needed, dist: {Vector3.Distance(transform.position, nextTargetWayPoint)}");
                 GetNextWayPoint(targetRadius, angleStep);
             }    
-            Debug.Log("Navigating to way point");
+            //Debug.Log("Navigating to way point");
             Follow(nextTargetWayPoint);    
         }
         // Not circling
@@ -258,7 +258,7 @@ public class Dog : MonoBehaviour
             // If now near point in radius to start circling
             if(Vector3.Distance(transform.position, nearestPosInCirclingArea) <= distanceToDestinationThreshold)
             {
-                Debug.Log("Starting circling");
+                //Debug.Log("Starting circling");
                 isCircling = true;
                 circlingCentre = lastCentreOfFlock;
                 hasWayPoint = false;
@@ -267,7 +267,7 @@ public class Dog : MonoBehaviour
             // Pathfind to nearest point in radius to start curcling
             else
             {
-                Debug.Log("Navigating to circling radius");
+                //Debug.Log("Navigating to circling radius");
                 pathfindingComponent.FindPathFromSelfToPosition(nearestPosInCirclingArea);
                 pathfindingComponent.Pathfind(speed, rotationSpeed);
             }
