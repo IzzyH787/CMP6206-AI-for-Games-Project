@@ -53,11 +53,6 @@ public class Sheep : MonoBehaviour
         movement *= Random.Range(0.8f, 1.2f);
         // Set velocity of sheep 
         rb.linearVelocity = new Vector3(movement.x, rb.linearVelocity.y, movement.z);
-
-        if (Time.time > 1f && state != SheepState.DEAD)
-        {
-            UpdateState(SheepState.DEAD);
-        }
     }
 
     private GameObject nearestPredator()

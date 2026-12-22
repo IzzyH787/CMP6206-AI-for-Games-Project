@@ -365,8 +365,9 @@ MonoBehaviour:
   minBounds: {fileID: 1531632671}
   maxBounds: {fileID: 1337674754}
   sheepInScene: []
-  sheepPrefab: {fileID: 4829883205069400389, guid: 41623179072edbb4eb1bbad859b84191, type: 3}
+  deadSheep: []
   predators: []
+  sheepPrefab: {fileID: 4829883205069400389, guid: 41623179072edbb4eb1bbad859b84191, type: 3}
 --- !u!4 &382705765
 Transform:
   m_ObjectHideFlags: 0
@@ -652,7 +653,7 @@ Transform:
   m_GameObject: {fileID: 820590907}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.2, y: 0, z: -7.44}
+  m_LocalPosition: {x: -1.2, y: -1.08, z: -7.44}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -675,12 +676,39 @@ MonoBehaviour:
   m_BlackboardVariableOverridesList:
   - rid: 4281547889603248648
   - rid: 4281547889603248649
+  - rid: 68108641361985944
+  - rid: 68108641361985945
+  - rid: 68108641361985946
   m_OriginalGraph: {fileID: 0}
   m_IsInitialised: 0
   m_IsStarted: 0
   references:
     version: 2
     RefIds:
+    - rid: 68108641361985944
+      type: {class: 'BlackboardVariable`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 9672557627462202732
+          m_Value1: 4186981305498202160
+        Name: minBound
+        m_Value: {fileID: 1531632671}
+    - rid: 68108641361985945
+      type: {class: 'BlackboardVariable`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 7900576338581029796
+          m_Value1: 7204454701409233218
+        Name: maxBound
+        m_Value: {fileID: 1337674754}
+    - rid: 68108641361985946
+      type: {class: 'BlackboardVariable`1[[SheepFlockManager, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 17979570125845574357
+          m_Value1: 4903730939521928007
+        Name: FlockManager
+        m_Value: {fileID: 382705764}
     - rid: 4281547889603248648
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:

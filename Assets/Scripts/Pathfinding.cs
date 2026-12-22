@@ -120,4 +120,45 @@ public class Pathfinding : MonoBehaviour
         }
         return nextNode;
     }
+
+    /// <summary>
+    /// Performs A* pathfinding with last found path
+    /// </summary>
+    public void Pathfind(float _speed, float _rotationSpeed)
+    {
+        // Check path has been found
+        if (currentPathToFollow.Count <= 0)
+            return; // No path found so skip tracking this frame
+
+        Debug.Log("Path found, navigating to next node");
+        // Check if dog is currently on next node in path if so remove node
+        if (Grid.Instance.NodeFromGameObject(gameObject) == currentPathToFollow[0])
+        {
+            currentPathToFollow.RemoveAt(0);
+        }
+
+        // VCheck there are still nodes in path - prevent null reference
+        if (currentPathToFollow.Count > 0)
+        {
+            // Navigate towards next node
+            MoveToPosition(currentPathToFollow[0].worldPosition, _speed, _rotationSpeed);
+        }
+        else
+        {
+            Debug.Log("No nodes left in path, dog must be at target");
+        }
+    }
+
+    public void MoveToPosition(Vector3 _targetPos, float _speed, float _rotationSpeed)
+    {
+        Debug.Log($"Moving to {_targetPos}");
+        // Rotate towards position
+        gameObject.transform.rotation = Quaternion.Lerp(gameObject.transform.rotation,
+            Quaternion.LookRotation(_targetPos - transform.position),
+            _rotationSpeed * Time.deltaTime);
+
+        // Move towards player
+        gameObject.transform.position += transform.forward * _speed * Time.deltaTime;
+        
+    }
 }

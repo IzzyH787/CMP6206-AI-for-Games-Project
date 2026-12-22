@@ -162,7 +162,7 @@ public class Dog : MonoBehaviour
             }
         }
 
-        Pathfind();
+        pathfindingComponent.Pathfind(speed, rotationSpeed);
     }
     /// <summary>
     /// 
@@ -194,35 +194,7 @@ public class Dog : MonoBehaviour
 
         // A* to position
         pathfindingComponent.FindPathFromSelfToPosition(wanderDestination);
-        Pathfind();
-    }
-
-    /// <summary>
-    /// Performs A* pathfinding with last found path
-    /// </summary>
-    public void Pathfind()
-    {
-        // Check path has been found
-        if (pathfindingComponent.currentPathToFollow.Count <= 0)
-            return; // No path found so skip tracking this frame
-
-        Debug.Log("Path found, navigating to next node");
-        // Check if dog is currently on next node in path if so remove node
-        if (Grid.Instance.NodeFromGameObject(gameObject) == pathfindingComponent.currentPathToFollow[0])
-        {
-            pathfindingComponent.currentPathToFollow.RemoveAt(0);
-        }
-
-        // VCheck there are still nodes in path - prevent null reference
-        if (pathfindingComponent.currentPathToFollow.Count > 0) 
-        {
-            // Navigate towards next node
-            Follow(pathfindingComponent.currentPathToFollow[0].worldPosition, true);
-        }
-        else
-        {
-            Debug.Log("No nodes left in path, dog must be at target");
-        }
+        pathfindingComponent.Pathfind(speed, rotationSpeed);
     }
     public void Sleep()
     {
@@ -297,7 +269,7 @@ public class Dog : MonoBehaviour
             {
                 Debug.Log("Navigating to circling radius");
                 pathfindingComponent.FindPathFromSelfToPosition(nearestPosInCirclingArea);
-                Pathfind();
+                pathfindingComponent.Pathfind(speed, rotationSpeed);
             }
         }
     }
