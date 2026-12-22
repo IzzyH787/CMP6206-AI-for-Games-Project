@@ -16,10 +16,10 @@ public class Pathfinding : MonoBehaviour
     }
     public void FindPath(Vector3 _startPosition, Vector3 _targetPosition)
     {
-        Node startNode = Grid.Instance.NodeFromWorldPoint(_startPosition);
-        Node targetNode = Grid.Instance.NodeFromWorldPoint(_targetPosition);
+        Node startNode = WorldGrid.Instance.NodeFromWorldPoint(_startPosition);
+        Node targetNode = WorldGrid.Instance.NodeFromWorldPoint(_targetPosition);
 
-        Heap<Node> openSet = new Heap<Node>(Grid.Instance.MaxSize);
+        Heap<Node> openSet = new Heap<Node>(WorldGrid.Instance.MaxSize);
         HashSet<Node> closedSet = new HashSet<Node>();
 
         openSet.AddItem(startNode);
@@ -35,7 +35,7 @@ public class Pathfinding : MonoBehaviour
                 return; // Exit out as found path to node
             }
 
-            foreach (Node neighbour in Grid.Instance.GetNeighbours(currentNode))
+            foreach (Node neighbour in WorldGrid.Instance.GetNeighbours(currentNode))
             {
                 if (!neighbour.isWalkable || closedSet.Contains(neighbour))
                     continue; // Skip node if not waklable or already been checked
@@ -110,12 +110,12 @@ public class Pathfinding : MonoBehaviour
 
     public Node nextNodeInFront()
     {
-        Node currentNode = Grid.Instance.NodeFromGameObject(gameObject);
+        Node currentNode = WorldGrid.Instance.NodeFromGameObject(gameObject);
         Node nextNode = currentNode;
         int iterations = 1;
         while (nextNode == currentNode)
         {
-            nextNode = Grid.Instance.NodeFromWorldPoint(transform.position + (transform.forward.normalized * ((Grid.Instance.nodeDiameter / 2) * iterations)));
+            nextNode = WorldGrid.Instance.NodeFromWorldPoint(transform.position + (transform.forward.normalized * ((WorldGrid.Instance.nodeDiameter / 2) * iterations)));
             iterations++;
         }
         return nextNode;
@@ -132,7 +132,7 @@ public class Pathfinding : MonoBehaviour
 
         Debug.Log("Path found, navigating to next node");
         // Check if dog is currently on next node in path if so remove node
-        if (Grid.Instance.NodeFromGameObject(gameObject) == currentPathToFollow[0])
+        if (WorldGrid.Instance.NodeFromGameObject(gameObject) == currentPathToFollow[0])
         {
             currentPathToFollow.RemoveAt(0);
         }

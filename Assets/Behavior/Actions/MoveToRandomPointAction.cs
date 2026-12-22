@@ -10,20 +10,18 @@ using Random = UnityEngine.Random;
 public partial class MoveToRandomPointAction : Action
 {
     [SerializeReference] public BlackboardVariable<GameObject> Self;
+    [SerializeReference] public BlackboardVariable<Pathfinding> pathfindingComponent;
     [SerializeReference] public BlackboardVariable<Transform> minBounds;
     [SerializeReference] public BlackboardVariable<Transform> maxBounds;
     [SerializeReference] public BlackboardVariable<float> distThreshold;
+    [SerializeReference] public BlackboardVariable<float> speed;
+    [SerializeReference] public BlackboardVariable<float> rotationSpeed
+        ;
 
     Vector3 targetPos;
-    Pathfinding pathfindingComponent;
     protected override Status OnStart()
     {
-        if (minBounds.Value == null || maxBounds.Value == null)
-            return Status.Failure;
-
-        pathfindingComponent = Self.Value.GetComponent<Pathfinding>();
-
-        if (pathfindingComponent == null)
+        if (minBounds.Value == null || maxBounds.Value == null || pathfindingComponent == null)
             return Status.Failure;
 
         targetPos = new Vector3(
@@ -31,13 +29,19 @@ public partial class MoveToRandomPointAction : Action
             0, 
             Random.Range(minBounds.Value.position.z, maxBounds.Value.position.z));
 
-        pathfindingComponent.FindPathFromSelfToPosition(targetPos);
+        pathfindingComponent.Value.FindPathFromSelfToPosition(targetPos);
 
         return Status.Running;
     }
 
     protected override Status OnUpdate()
     {
+        while (Vector3.Distance(Self.Value.transform.position, targetPos) > distThreshold)
+        {
+            pathfindingComponent.Value.FindPathFromSelfToPosition(targetPos);
+            pathfindingComponent.Value.Pathfind(speed, rotationSpeed);
+            return Status.Running;
+        }
         return Status.Success;
     }
 

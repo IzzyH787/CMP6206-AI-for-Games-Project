@@ -637,6 +637,7 @@ GameObject:
   - component: {fileID: 820590911}
   - component: {fileID: 820590912}
   - component: {fileID: 820590913}
+  - component: {fileID: 820590914}
   m_Layer: 0
   m_Name: Wolf
   m_TagString: Predator
@@ -679,6 +680,7 @@ MonoBehaviour:
   - rid: 68108641361985944
   - rid: 68108641361985945
   - rid: 68108641361985946
+  - rid: 68108641361986406
   m_OriginalGraph: {fileID: 0}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -709,6 +711,14 @@ MonoBehaviour:
           m_Value1: 4903730939521928007
         Name: FlockManager
         m_Value: {fileID: 382705764}
+    - rid: 68108641361986406
+      type: {class: 'BlackboardVariable`1[[Pathfinding, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 3552923495307337958
+          m_Value1: 13223899468767155189
+        Name: PathfindingComponent
+        m_Value: {fileID: 820590914}
     - rid: 4281547889603248648
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -746,6 +756,18 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 2.6022446, z: 4.8379345}
   m_Center: {x: 0, y: 1.3227834, z: 0.074522495}
+--- !u!114 &820590914
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 820590907}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdee2977bf9019b40b835e8031e57fd3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pathfinding
 --- !u!4 &891028895 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 123483766868881113, guid: ae33ef2042239d341b3ef5c7e9d5e37f, type: 3}

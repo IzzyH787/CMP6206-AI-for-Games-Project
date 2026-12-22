@@ -1,9 +1,9 @@
 using UnityEngine;
 using System.Collections.Generic;
-public class Grid : MonoBehaviour
+public class WorldGrid : MonoBehaviour
 {
     public bool drawGizmos = true;
-    public static Grid Instance; 
+    public static WorldGrid Instance; 
     public Transform Player;
 
     public LayerMask unwalkableMask;

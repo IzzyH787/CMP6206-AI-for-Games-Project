@@ -107,7 +107,7 @@ public class Dog : MonoBehaviour
             return;
 
         lastTimePlayerSeen = Time.time;
-        lastNodePlayerSeen = Grid.Instance.NodeFromGameObject(Player.Instance.gameObject);
+        lastNodePlayerSeen = WorldGrid.Instance.NodeFromGameObject(Player.Instance.gameObject);
     }
     private bool CanSeePlayer()
     {
@@ -148,7 +148,7 @@ public class Dog : MonoBehaviour
             else
             {
                 // If already at last time seeing player, enter conufsed state
-                if (Grid.Instance.NodeFromGameObject(gameObject) == lastNodePlayerSeen && !isConfused)
+                if (WorldGrid.Instance.NodeFromGameObject(gameObject) == lastNodePlayerSeen && !isConfused)
                 {
                     isConfused = true;
                     timeGotConfused = Time.time;
@@ -364,7 +364,7 @@ public class Dog : MonoBehaviour
             return;
 
         lastHereCommandTime = Time.time;
-        lastHereCallNode = Grid.Instance.NodeFromGameObject(Player.Instance.gameObject);
+        lastHereCallNode = WorldGrid.Instance.NodeFromGameObject(Player.Instance.gameObject);
 
         UpdateCommandTime();
         UpdateState(DogState.FOLLOWING);
@@ -400,13 +400,13 @@ public class Dog : MonoBehaviour
         }
 
 
-        if (Grid.Instance == null || pathfindingComponent.currentPathToFollow == null || pathfindingComponent.currentPathToFollow.Count <= 0)
+        if (WorldGrid.Instance == null || pathfindingComponent.currentPathToFollow == null || pathfindingComponent.currentPathToFollow.Count <= 0)
             return;
 
         foreach (Node node in pathfindingComponent.currentPathToFollow)
         {
             Gizmos.color = Color.blue;
-            Gizmos.DrawCube(node.worldPosition, Vector3.one * (Grid.Instance.nodeDiameter - 0.1f)); // Draws cubes for each node in grid (-.1 to give small gap in gizmos drawn
+            Gizmos.DrawCube(node.worldPosition, Vector3.one * (WorldGrid.Instance.nodeDiameter - 0.1f)); // Draws cubes for each node in grid (-.1 to give small gap in gizmos drawn
         }
     }
 }

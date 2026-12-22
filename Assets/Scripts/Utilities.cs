@@ -31,10 +31,10 @@ public class Utilities: MonoBehaviour
     }
     public static Node RandomWalkableNode()
     {
-        if (Grid.Instance.walkableNodes == null || Grid.Instance.walkableNodes.Count == 0) 
+        if (WorldGrid.Instance.walkableNodes == null || WorldGrid.Instance.walkableNodes.Count == 0) 
             return null;
 
-        return Grid.Instance.walkableNodes[Random.Range(0, Grid.Instance.walkableNodes.Count)];
+        return WorldGrid.Instance.walkableNodes[Random.Range(0, WorldGrid.Instance.walkableNodes.Count)];
     }
 
     public static Vector3 RandomWalkablePosition()
