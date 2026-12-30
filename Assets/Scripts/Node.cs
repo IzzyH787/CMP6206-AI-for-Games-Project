@@ -50,6 +50,11 @@ public class Node : IHeapItem<Node>
         // For pathfinding we want lower values to be higher priority so invert the result
         return -compare; 
     }
+    public void Reset()
+    {
+        gCost = 0;
+        hCost = 0;
+    }
 
     public Node(bool _isWalkable, Vector3 _pos, int _gridX, int _gridY)
     {

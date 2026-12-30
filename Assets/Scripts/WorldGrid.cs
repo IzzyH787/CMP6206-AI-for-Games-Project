@@ -59,6 +59,13 @@ public class WorldGrid : MonoBehaviour
                     walkableNodes.Add(new Node(walkable, worldPoint, x, y));
             }
     }
+    public void ResetNodes()
+    {
+        foreach (Node node in grid)
+        {
+            node.Reset();
+        }
+    }
 
     public Node NodeFromWorldPoint(Vector3 _pos)
     {

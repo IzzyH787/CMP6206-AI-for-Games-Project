@@ -6,6 +6,7 @@ public class Pathfinding : MonoBehaviour
     //public Transform seeker, target;
     public List<Node> currentPathToFollow;
     public Color pathColor;
+    bool lackOfPathWarningSent;
 
     public void FindPathFromSelfToObject(GameObject _obj)
     {
@@ -17,6 +18,8 @@ public class Pathfinding : MonoBehaviour
     }
     public void FindPath(Vector3 _startPosition, Vector3 _targetPosition)
     {
+        WorldGrid.Instance.ResetNodes(); // Reset previous costs found for nodes
+
         Node startNode = WorldGrid.Instance.NodeFromWorldPoint(_startPosition);
         Node targetNode = WorldGrid.Instance.NodeFromWorldPoint(_targetPosition);
 
@@ -131,7 +134,7 @@ public class Pathfinding : MonoBehaviour
         if (currentPathToFollow.Count <= 0)
             return; // No path found so skip tracking this frame
 
-        Debug.Log("Path found, navigating to next node");
+        //Debug.Log("Path found, navigating to next node");
         // Check if dog is currently on next node in path if so remove node
         if (WorldGrid.Instance.NodeFromGameObject(gameObject) == currentPathToFollow[0])
         {
@@ -146,7 +149,7 @@ public class Pathfinding : MonoBehaviour
         }
         else
         {
-            Debug.Log("No nodes left in path, dog must be at target");
+            //Debug.Log("No nodes left in path, must be at target");
         }
     }
 
@@ -165,9 +168,17 @@ public class Pathfinding : MonoBehaviour
 
     private void OnDrawGizmos()
     {
+        // Prevent spam out of play mode
+        if (!Application.isPlaying) 
+            return;
+
         if (currentPathToFollow == null || currentPathToFollow.Count == 0)
         {
-            Debug.Log($"{gameObject.name} has no path");
+            if (!lackOfPathWarningSent)
+            {
+                lackOfPathWarningSent = true; // Prevent console spam
+                Debug.Log($"{gameObject.name} has no path");
+            }
             return;
         }
 
@@ -176,5 +187,6 @@ public class Pathfinding : MonoBehaviour
             Gizmos.color = pathColor;
             Gizmos.DrawCube(node.worldPosition, Vector3.one * (WorldGrid.Instance.nodeDiameter - 0.1f)); // Draws cubes for each node in grid (-.1 to give small gap in gizmos drawn
         }
+        lackOfPathWarningSent = false;
     }
 }

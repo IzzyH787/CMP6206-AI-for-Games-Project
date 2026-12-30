@@ -11,12 +11,11 @@ public partial class UpdateHungerAction : Action
 {
     [SerializeReference] public BlackboardVariable<bool> isHungry;
     [SerializeReference] public BlackboardVariable<float> lastEatTime;
-    [SerializeReference]
-    public BlackboardVariable<float> timeUntilHunger;
+    [SerializeReference] public BlackboardVariable<float> timeUntilHunger;
     protected override Status OnStart()
     {
         // Check to ensure wolf set up correctly
-        if (timeUntilHunger == 0)
+        if (timeUntilHunger.Value == 0)
         {
             Debug.Log("Hunger delay not set up");
             return Status.Failure;
@@ -24,7 +23,7 @@ public partial class UpdateHungerAction : Action
 
         isHungry.Value = Time.time - lastEatTime.Value >= timeUntilHunger.Value; // Update hunger state
         Debug.Log($"Wolf is hungry: {isHungry.Value}");
-        return Status.Running;
+        return Status.Success;
     }
 
     protected override Status OnUpdate()
