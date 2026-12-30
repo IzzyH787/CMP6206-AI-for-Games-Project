@@ -398,16 +398,6 @@ public class Dog : MonoBehaviour
             }
             
         }
-
-
-        if (WorldGrid.Instance == null || pathfindingComponent.currentPathToFollow == null || pathfindingComponent.currentPathToFollow.Count <= 0)
-            return;
-
-        foreach (Node node in pathfindingComponent.currentPathToFollow)
-        {
-            Gizmos.color = Color.blue;
-            Gizmos.DrawCube(node.worldPosition, Vector3.one * (WorldGrid.Instance.nodeDiameter - 0.1f)); // Draws cubes for each node in grid (-.1 to give small gap in gizmos drawn
-        }
     }
 }
 
