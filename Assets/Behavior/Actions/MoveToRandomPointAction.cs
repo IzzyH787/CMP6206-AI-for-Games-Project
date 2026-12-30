@@ -20,7 +20,7 @@ public partial class MoveToRandomPointAction : Action
     Vector3 targetPos;
     protected override Status OnStart()
     {
-        if (/*minBounds.Value == null || maxBounds.Value == null ||*/ pathfindingComponent == null)
+        if (/*minBounds.Value == null || maxBounds.Value == null ||*/ pathfindingComponent.Value == null)
             return Status.Failure;
 
         targetPos = Utilities.RandomWalkablePosition();
@@ -32,12 +32,14 @@ public partial class MoveToRandomPointAction : Action
 
     protected override Status OnUpdate()
     {
-        while (Vector3.Distance(Self.Value.transform.position, targetPos) > distThreshold)
+        if (Vector3.Distance(Self.Value.transform.position, targetPos) > distThreshold.Value)
         {
             pathfindingComponent.Value.FindPathFromSelfToPosition(targetPos);
-            pathfindingComponent.Value.Pathfind(speed, rotationSpeed);
+            pathfindingComponent.Value.Pathfind(speed.Value, rotationSpeed.Value);
             return Status.Running;
         }
+        else
+            targetPos = Utilities.RandomWalkablePosition();
         return Status.Success;
     }
 

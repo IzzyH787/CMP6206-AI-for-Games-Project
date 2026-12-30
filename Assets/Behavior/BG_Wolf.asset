@@ -21,7 +21,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 68108667239006517
+    - rid: 68108845150109890
       type: {class: Start, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -32,10 +32,10 @@ MonoBehaviour:
         m_Parent:
           rid: -2
         m_Child:
-          rid: 68108667239006518
+          rid: 68108845150109891
         Repeat: 1
         AllowMultipleRepeatsPerTick: 0
-    - rid: 68108667239006518
+    - rid: 68108845150109891
       type: {class: MoveToRandomPointAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -44,22 +44,18 @@ MonoBehaviour:
         Graph:
           rid: 4281547865267372223
         m_Parent:
-          rid: 68108667239006517
+          rid: 68108845150109890
         Self:
-          rid: 68108667239006519
+          rid: 68108845150109892
         pathfindingComponent:
-          rid: 68108667239006530
-        minBounds:
-          rid: 68108667239006527
-        maxBounds:
-          rid: 68108667239006528
+          rid: 68108845150109903
         distThreshold:
-          rid: 68108667239006523
+          rid: 68108845150109896
         speed:
-          rid: 68108667239006521
+          rid: 68108845150109894
         rotationSpeed:
-          rid: 68108667239006522
-    - rid: 68108667239006519
+          rid: 68108845150109895
+    - rid: 68108845150109892
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -67,7 +63,7 @@ MonoBehaviour:
           m_Value1: 0
         Name: Self
         m_Value: {fileID: 0}
-    - rid: 68108667239006520
+    - rid: 68108845150109893
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -75,7 +71,7 @@ MonoBehaviour:
           m_Value1: 1199430442620849242
         Name: Target
         m_Value: {fileID: 0}
-    - rid: 68108667239006521
+    - rid: 68108845150109894
       type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -83,7 +79,7 @@ MonoBehaviour:
           m_Value1: 6607788100438408909
         Name: Speed
         m_Value: 9
-    - rid: 68108667239006522
+    - rid: 68108845150109895
       type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -91,7 +87,7 @@ MonoBehaviour:
           m_Value1: 11204437589801876054
         Name: RotationSpeed
         m_Value: 2
-    - rid: 68108667239006523
+    - rid: 68108845150109896
       type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -99,7 +95,7 @@ MonoBehaviour:
           m_Value1: 5865680185981436482
         Name: DistanceThreshold
         m_Value: 0.5
-    - rid: 68108667239006524
+    - rid: 68108845150109897
       type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -107,7 +103,7 @@ MonoBehaviour:
           m_Value1: 1904202723422065304
         Name: isHungry
         m_Value: 0
-    - rid: 68108667239006525
+    - rid: 68108845150109898
       type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -115,7 +111,7 @@ MonoBehaviour:
           m_Value1: 10416053019923221438
         Name: lastEatTime
         m_Value: 0
-    - rid: 68108667239006526
+    - rid: 68108845150109899
       type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -123,7 +119,7 @@ MonoBehaviour:
           m_Value1: 3472139370343557055
         Name: timeUntilHunger
         m_Value: 20
-    - rid: 68108667239006527
+    - rid: 68108845150109900
       type: {class: 'BlackboardVariable`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -131,7 +127,7 @@ MonoBehaviour:
           m_Value1: 4186981305498202160
         Name: minBound
         m_Value: {fileID: 0}
-    - rid: 68108667239006528
+    - rid: 68108845150109901
       type: {class: 'BlackboardVariable`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -139,7 +135,7 @@ MonoBehaviour:
           m_Value1: 7204454701409233218
         Name: maxBound
         m_Value: {fileID: 0}
-    - rid: 68108667239006529
+    - rid: 68108845150109902
       type: {class: 'BlackboardVariable`1[[SheepFlockManager, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -147,7 +143,7 @@ MonoBehaviour:
           m_Value1: 4903730939521928007
         Name: FlockManager
         m_Value: {fileID: 0}
-    - rid: 68108667239006530
+    - rid: 68108845150109903
       type: {class: 'BlackboardVariable`1[[Pathfinding, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -166,8 +162,8 @@ MonoBehaviour:
           rid: 4281547865267372224
         BlackboardGroupReferences: []
         Root:
-          rid: 68108667239006517
-        m_VersionTimestamp: 639335742496389963
+          rid: 68108845150109890
+        m_VersionTimestamp: 639342530324288556
     - rid: 4281547865267372224
       type: {class: BlackboardReference, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -178,18 +174,18 @@ MonoBehaviour:
       type: {class: Blackboard, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         m_Variables:
-        - rid: 68108667239006519
-        - rid: 68108667239006520
-        - rid: 68108667239006521
-        - rid: 68108667239006522
-        - rid: 68108667239006523
-        - rid: 68108667239006524
-        - rid: 68108667239006525
-        - rid: 68108667239006526
-        - rid: 68108667239006527
-        - rid: 68108667239006528
-        - rid: 68108667239006529
-        - rid: 68108667239006530
+        - rid: 68108845150109892
+        - rid: 68108845150109893
+        - rid: 68108845150109894
+        - rid: 68108845150109895
+        - rid: 68108845150109896
+        - rid: 68108845150109897
+        - rid: 68108845150109898
+        - rid: 68108845150109899
+        - rid: 68108845150109900
+        - rid: 68108845150109901
+        - rid: 68108845150109902
+        - rid: 68108845150109903
 --- !u!114 &-6016647515514026401
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -231,7 +227,7 @@ MonoBehaviour:
   - rid: 68108641361986354
   - rid: 68108667239006321
   - rid: 68108667239006484
-  m_VersionTimestamp: 639335742496389963
+  m_VersionTimestamp: 639342530324288556
   m_SerializedVersion: 3
   m_DebugInfo: {fileID: -6016647515514026401}
   m_RuntimeGraph: {fileID: -8986017025905477781}
@@ -282,16 +278,6 @@ MonoBehaviour:
       Type:
         m_SerializableType: Pathfinding, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
           PublicKeyToken=null
-      Tooltip: 
-    - Name: minBounds
-      Type:
-        m_SerializableType: UnityEngine.Transform, UnityEngine.CoreModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
-      Tooltip: 
-    - Name: maxBounds
-      Type:
-        m_SerializableType: UnityEngine.Transform, UnityEngine.CoreModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
       Tooltip: 
     - Name: distThreshold
       Type:
@@ -587,8 +573,6 @@ MonoBehaviour:
         m_FieldValues:
         - rid: 68108641361986357
         - rid: 68108641361986389
-        - rid: 68108641361986358
-        - rid: 68108641361986359
         - rid: 68108641361986360
         - rid: 68108641361986361
         - rid: 68108641361986362
@@ -622,28 +606,6 @@ MonoBehaviour:
           rid: 68108641361986364
         LinkedVariable:
           rid: 68108667239006494
-    - rid: 68108641361986358
-      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
-      data:
-        FieldName: minBounds
-        Type:
-          m_SerializableType: UnityEngine.Transform, UnityEngine.CoreModule, Version=0.0.0.0,
-            Culture=neutral, PublicKeyToken=null
-        LocalValue:
-          rid: 68108641361986365
-        LinkedVariable:
-          rid: 68108667239006496
-    - rid: 68108641361986359
-      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
-      data:
-        FieldName: maxBounds
-        Type:
-          m_SerializableType: UnityEngine.Transform, UnityEngine.CoreModule, Version=0.0.0.0,
-            Culture=neutral, PublicKeyToken=null
-        LocalValue:
-          rid: 68108641361986366
-        LinkedVariable:
-          rid: 68108667239006497
     - rid: 68108641361986360
       type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
       data:
@@ -679,22 +641,6 @@ MonoBehaviour:
           rid: 68108667239006500
     - rid: 68108641361986364
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: {fileID: 0}
-    - rid: 68108641361986365
-      type: {class: 'BlackboardVariable`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: {fileID: 0}
-    - rid: 68108641361986366
-      type: {class: 'BlackboardVariable`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
           m_Value0: 0
@@ -891,8 +837,6 @@ MonoBehaviour:
         m_FieldValues:
         - rid: 68108667239006487
         - rid: 68108667239006488
-        - rid: 68108667239006489
-        - rid: 68108667239006490
         - rid: 68108667239006491
         - rid: 68108667239006492
         - rid: 68108667239006493
@@ -937,28 +881,6 @@ MonoBehaviour:
           rid: 68108667239006502
         LinkedVariable:
           rid: 68108667239006495
-    - rid: 68108667239006489
-      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
-      data:
-        FieldName: minBounds
-        Type:
-          m_SerializableType: UnityEngine.Transform, UnityEngine.CoreModule, Version=0.0.0.0,
-            Culture=neutral, PublicKeyToken=null
-        LocalValue:
-          rid: 68108667239006503
-        LinkedVariable:
-          rid: 68108667239006496
-    - rid: 68108667239006490
-      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
-      data:
-        FieldName: maxBounds
-        Type:
-          m_SerializableType: UnityEngine.Transform, UnityEngine.CoreModule, Version=0.0.0.0,
-            Culture=neutral, PublicKeyToken=null
-        LocalValue:
-          rid: 68108667239006504
-        LinkedVariable:
-          rid: 68108667239006497
     - rid: 68108667239006491
       type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
       data:
@@ -1012,26 +934,6 @@ MonoBehaviour:
         IsExposed: 1
         m_IsShared: 0
         m_Value: {fileID: 0}
-    - rid: 68108667239006496
-      type: {class: 'TypedVariableModel`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
-      data:
-        ID:
-          m_Value0: 9672557627462202732
-          m_Value1: 4186981305498202160
-        Name: minBound
-        IsExposed: 1
-        m_IsShared: 0
-        m_Value: {fileID: 0}
-    - rid: 68108667239006497
-      type: {class: 'TypedVariableModel`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
-      data:
-        ID:
-          m_Value0: 7900576338581029796
-          m_Value1: 7204454701409233218
-        Name: maxBound
-        IsExposed: 1
-        m_IsShared: 0
-        m_Value: {fileID: 0}
     - rid: 68108667239006498
       type: {class: 'TypedVariableModel`1[[System.Single, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
@@ -1072,22 +974,6 @@ MonoBehaviour:
         m_Value: {fileID: 0}
     - rid: 68108667239006502
       type: {class: 'BlackboardVariable`1[[Pathfinding, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: {fileID: 0}
-    - rid: 68108667239006503
-      type: {class: 'BlackboardVariable`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: {fileID: 0}
-    - rid: 68108667239006504
-      type: {class: 'BlackboardVariable`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
           m_Value0: 0
@@ -1175,7 +1061,7 @@ MonoBehaviour:
   - rid: 68108641361985894
   - rid: 68108641361985918
   - rid: 68108641361986373
-  m_VersionTimestamp: 639335742495395584
+  m_VersionTimestamp: 639342530323275907
   m_CommandBuffer:
     m_Commands: []
   m_RuntimeBlackboardAsset: {fileID: 7338129352455512828}
@@ -1299,7 +1185,7 @@ MonoBehaviour:
           m_Value0: 9231655647250081823
           m_Value1: 6607788100438408909
         Name: Speed
-        IsExposed: 0
+        IsExposed: 1
         m_IsShared: 0
         m_Value: 9
 --- !u!114 &7338129352455512828
@@ -1314,7 +1200,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c02bb70996b49eba31d0c206e28da24, type: 3}
   m_Name: BG_Wolf Blackboard
   m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.RuntimeBlackboardAsset
-  VersionTimestamp: 639335742495395584
+  VersionTimestamp: 639342530323275907
   AssetID:
     m_Value0: 14125949379054026705
     m_Value1: 7745765733651984680

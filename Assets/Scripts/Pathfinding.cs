@@ -152,7 +152,7 @@ public class Pathfinding : MonoBehaviour
 
     public void MoveToPosition(Vector3 _targetPos, float _speed, float _rotationSpeed)
     {
-        Debug.Log($"Moving to {_targetPos}");
+        //Debug.Log($"Moving to {_targetPos} ata speed {_speed}");
         // Rotate towards position
         gameObject.transform.rotation = Quaternion.Lerp(gameObject.transform.rotation,
             Quaternion.LookRotation(_targetPos - transform.position),
@@ -165,12 +165,15 @@ public class Pathfinding : MonoBehaviour
 
     private void OnDrawGizmos()
     {
-        if (currentPathToFollow == null)
+        if (currentPathToFollow == null || currentPathToFollow.Count == 0)
+        {
+            Debug.Log($"{gameObject.name} has no path");
             return;
+        }
 
         foreach (Node node in currentPathToFollow)
         {
-            Gizmos.color = pathColor != null ? pathColor : Color.blue; // Null check
+            Gizmos.color = pathColor;
             Gizmos.DrawCube(node.worldPosition, Vector3.one * (WorldGrid.Instance.nodeDiameter - 0.1f)); // Draws cubes for each node in grid (-.1 to give small gap in gizmos drawn
         }
     }
