@@ -36,9 +36,8 @@ public partial class MoveToRandomPointAction : Action
             pathfindingComponent.Value.Pathfind(speed.Value, rotationSpeed.Value);
             return Status.Running;
         }
-        else
-            targetPos = Utilities.RandomWalkablePosition();
-        return Status.Success;
+
+        return Status.Success; // Completes once destination reached
     }
 
     protected override void OnEnd()
