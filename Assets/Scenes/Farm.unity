@@ -527,7 +527,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &782455175
 Transform:
   m_ObjectHideFlags: 0
@@ -559,7 +559,7 @@ MonoBehaviour:
   angle: 30
   height: 1
   segments: 10
-  color: {r: 0.016449083, g: 0, b: 1, a: 1}
+  color: {r: 0.016449083, g: 0, b: 1, a: 0.4117647}
   scanFrequency: 30
   layers:
     serializedVersion: 2
@@ -626,7 +626,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fdee2977bf9019b40b835e8031e57fd3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pathfinding
-  pathColor: {r: 0, g: 0.15550995, b: 1, a: 0}
+  pathColor: {r: 0, g: 0.15550995, b: 1, a: 1}
 --- !u!1 &820590907
 GameObject:
   m_ObjectHideFlags: 0
@@ -639,6 +639,7 @@ GameObject:
   - component: {fileID: 820590912}
   - component: {fileID: 820590913}
   - component: {fileID: 820590914}
+  - component: {fileID: 820590915}
   m_Layer: 0
   m_Name: Wolf
   m_TagString: Predator
@@ -683,6 +684,7 @@ MonoBehaviour:
   - rid: 68108641361985946
   - rid: 68108641361986406
   - rid: 68108846029078744
+  - rid: 68108850043028283
   m_OriginalGraph: {fileID: 0}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -729,6 +731,14 @@ MonoBehaviour:
           m_Value1: 3472139370343557055
         Name: timeUntilHunger
         m_Value: 5
+    - rid: 68108850043028283
+      type: {class: 'BlackboardVariable`1[[AISensor, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 8405310115623848026
+          m_Value1: 18228352916507787148
+        Name: AISensorComponent
+        m_Value: {fileID: 820590915}
     - rid: 4281547889603248648
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -779,6 +789,31 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pathfinding
   pathColor: {r: 0.5624156, g: 0, b: 1, a: 1}
+--- !u!114 &820590915
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 820590907}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 729095ca931b69b4188a6590ac92818b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AISensor
+  distance: 10
+  angle: 30
+  height: 1
+  segments: 10
+  color: {r: 0.56078434, g: 0, b: 1, a: 0.6039216}
+  scanFrequency: 30
+  layers:
+    serializedVersion: 2
+    m_Bits: 0
+  occlusionLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  objectsInSight: []
 --- !u!4 &891028895 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 123483766868881113, guid: ae33ef2042239d341b3ef5c7e9d5e37f, type: 3}
@@ -1644,7 +1679,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7235961555261061187, guid: 91ee90082a716734eb70c128ba911cac, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7235961555261061187, guid: 91ee90082a716734eb70c128ba911cac, type: 3}
       propertyPath: m_TagString
