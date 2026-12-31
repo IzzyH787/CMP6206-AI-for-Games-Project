@@ -97,7 +97,7 @@ public class AISensor : MonoBehaviour
 
         return true;
     }
-    Mesh CreateWedgeMEesh()
+    Mesh CreateWedgeMesh()
     {
         Mesh mesh = new Mesh();
 
@@ -184,7 +184,7 @@ public class AISensor : MonoBehaviour
     }
     private void OnValidate()
     {
-        mesh = CreateWedgeMEesh();
+        mesh = CreateWedgeMesh();
     }
     private void OnDrawGizmos()
     {

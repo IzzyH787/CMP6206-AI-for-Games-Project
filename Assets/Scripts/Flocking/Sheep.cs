@@ -11,7 +11,7 @@ public class Sheep : MonoBehaviour
     float rotationSpeed = 30f;
 
     [Header("Properties")]
-    SheepState state = SheepState.ALIVE;
+    public SheepState state = SheepState.ALIVE;
     float deathDelay = 2f;
     [Header("Detection")]
     float alignmentThreshold = 10f;
