@@ -33,7 +33,10 @@ public partial class MoveToRandomPointAction : Action
         if (Vector3.Distance(Self.Value.transform.position, targetPos) > distThreshold.Value)
         {
             pathfindingComponent.Value.Pathfind(speed.Value, rotationSpeed.Value);
-            return Status.Running;
+
+            // Prevent getting stuck
+            if (pathfindingComponent.Value.currentPathToFollow.Count > 0)
+                return Status.Running;
         }
 
         return Status.Success; // Completes once destination reached
