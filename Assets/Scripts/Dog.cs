@@ -11,7 +11,7 @@ public class Dog : MonoBehaviour
     float lastStateChangeTime;
 
     [Header("Movement")]
-     private float rotationSpeed = 2.0f;
+     private float rotationSpeed = 20.0f;
      private float speed = 9.0f;
      private float minSpeed = 3.0f;
      private float maxSpeed = 9.0f;
@@ -190,10 +190,10 @@ public class Dog : MonoBehaviour
         if (wanderDestination == null || Utilities.CalculateDistanceToPosition(gameObject, wanderDestination) < distanceToDestinationThreshold)
         {
             wanderDestination = Utilities.RandomWalkablePosition();
+            pathfindingComponent.FindPathFromSelfToPosition(wanderDestination);
         }
 
         // A* to position
-        pathfindingComponent.FindPathFromSelfToPosition(wanderDestination);
         pathfindingComponent.Pathfind(speed, rotationSpeed);
     }
     public void Sleep()

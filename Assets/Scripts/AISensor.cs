@@ -111,7 +111,7 @@ public class AISensor : MonoBehaviour
 
         Vector3 bottomCenter = Vector3.zero + centreOffset;
         Vector3 bottomLeft = centreOffset + (Quaternion.Euler(0, -angle, 0) * Vector3.forward * distance);
-        Vector3 bottomRight = centreOffset+ (Quaternion.Euler(0, angle, 0) * Vector3.forward * distance);
+        Vector3 bottomRight = centreOffset + (Quaternion.Euler(0, angle, 0) * Vector3.forward * distance);
 
         Vector3 topCenter = bottomCenter + Vector3.up * height;
         Vector3 topLeft = bottomLeft + Vector3.up * height;
@@ -142,8 +142,8 @@ public class AISensor : MonoBehaviour
         for (int i = 0; i < segments; i++)
         {
             // Calculate vertices for each segment - centres never change
-            bottomLeft = Quaternion.Euler(0, currentAngle, 0) * Vector3.forward * distance;
-            bottomRight = Quaternion.Euler(0, currentAngle + deltaAngle, 0) * Vector3.forward * distance;
+            bottomLeft = centreOffset + Quaternion.Euler(0, currentAngle, 0) * Vector3.forward * distance;
+            bottomRight = centreOffset + Quaternion.Euler(0, currentAngle + deltaAngle, 0) * Vector3.forward * distance;
 
             topRight = bottomRight + Vector3.up * height;
             topLeft = bottomLeft + Vector3.up * height;

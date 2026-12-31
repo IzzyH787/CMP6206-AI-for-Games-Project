@@ -134,9 +134,8 @@ public class Pathfinding : MonoBehaviour
         if (currentPathToFollow.Count <= 0)
             return; // No path found so skip tracking this frame
 
-        //Debug.Log("Path found, navigating to next node");
-        // Check if dog is currently on next node in path if so remove node
-        if (WorldGrid.Instance.NodeFromGameObject(gameObject) == currentPathToFollow[0])
+        // Check if currently on close enough to next node in path if so remove node
+        if (Vector3.Distance(gameObject.transform.position, currentPathToFollow[0].worldPosition) < WorldGrid.Instance.nodeDiameter * 0.5f)
         {
             currentPathToFollow.RemoveAt(0);
         }

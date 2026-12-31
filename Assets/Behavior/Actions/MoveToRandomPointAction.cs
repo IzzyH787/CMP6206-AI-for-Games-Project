@@ -32,7 +32,6 @@ public partial class MoveToRandomPointAction : Action
     {
         if (Vector3.Distance(Self.Value.transform.position, targetPos) > distThreshold.Value)
         {
-            pathfindingComponent.Value.FindPathFromSelfToPosition(targetPos);
             pathfindingComponent.Value.Pathfind(speed.Value, rotationSpeed.Value);
             return Status.Running;
         }
