@@ -5,6 +5,7 @@ using UnityEngine;
 [ExecuteInEditMode]
 public class AISensor : MonoBehaviour
 {
+    [SerializeField] private Vector3 centreOffset;
     [SerializeField] private float distance = 10;
     [SerializeField] private float angle = 30;
     [SerializeField] private float height = 1.0f;
@@ -108,9 +109,9 @@ public class AISensor : MonoBehaviour
         Vector3[] vertices = new Vector3[numVertices];
         int[] triangles = new int[numVertices];
 
-        Vector3 bottomCenter = Vector3.zero;
-        Vector3 bottomLeft = Quaternion.Euler(0, -angle, 0) * Vector3.forward * distance;
-        Vector3 bottomRight = Quaternion.Euler(0, angle, 0) * Vector3.forward * distance;
+        Vector3 bottomCenter = Vector3.zero + centreOffset;
+        Vector3 bottomLeft = centreOffset + (Quaternion.Euler(0, -angle, 0) * Vector3.forward * distance);
+        Vector3 bottomRight = centreOffset+ (Quaternion.Euler(0, angle, 0) * Vector3.forward * distance);
 
         Vector3 topCenter = bottomCenter + Vector3.up * height;
         Vector3 topLeft = bottomLeft + Vector3.up * height;

@@ -555,6 +555,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 729095ca931b69b4188a6590ac92818b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AISensor
+  centreOffset: {x: 0, y: 0, z: 0}
   distance: 10
   angle: 30
   height: 1
@@ -801,9 +802,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 729095ca931b69b4188a6590ac92818b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AISensor
-  distance: 10
-  angle: 30
-  height: 1
+  centreOffset: {x: 0, y: -1, z: 0}
+  distance: 64.4
+  angle: 14.5
+  height: 5
   segments: 10
   color: {r: 0.56078434, g: 0, b: 1, a: 0.6039216}
   scanFrequency: 30
