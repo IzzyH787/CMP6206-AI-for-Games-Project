@@ -9,24 +9,53 @@ using System.Collections.Generic;
 [NodeDescription(name: "Find sheep", story: "Check if sheep visible", category: "Action", id: "45b61b08e570cf68c5ee76b7d54c7c30")]
 public partial class FindSheepAction : Action
 {
+    [SerializeReference] public BlackboardVariable<GameObject> Self;
     [SerializeReference] public BlackboardVariable<AISensor> aiSensorComponent;
+    [SerializeReference] public BlackboardVariable<SheepFlockManager> sheepFlockManager;
     [SerializeReference] public BlackboardVariable<List<GameObject>> visibleSheep;
+    [SerializeReference] public BlackboardVariable<GameObject> Target;
+    float nearestDist =float.MaxValue;
+    GameObject nearestSheep;
 
     protected override Status OnStart()
     {
+        visibleSheep.Value.Clear();
+        if (sheepFlockManager == null || aiSensorComponent == null)
+        {
+            Debug.Log("Find sheep action vars not set up");
+            return Status.Failure;
+        }
+
         // Check objects current in wolf's line of sight
         foreach (GameObject _object in aiSensorComponent.Value.ObjectsInSight)
         {
-            Debug.Log($"Wolf can see {_object.name} with tag {_object.tag}");
             // Add objects with sheep tag to list
             if (_object.CompareTag("Sheep"))
                 visibleSheep.Value.Add(_object);
         }
-        Debug.Log($"Visible sheep {visibleSheep.Value}");
+
+        Debug.Log($"Visible sheep {visibleSheep.Value.Count}");
         // If none found return failure
         if (visibleSheep.Value.Count == 0)
             return Status.Failure;
 
+        // Get nearest sheep
+        foreach (GameObject _sheep in visibleSheep.Value)
+        {
+            float dist = Vector3.Distance(_sheep.transform.position, Self.Value.transform.position);
+            if (dist < nearestDist)
+            {
+                nearestDist = dist;
+                nearestSheep = _sheep;
+            }
+        }
+
+        if (nearestSheep == null)
+        {
+            Debug.Log("No nearest sheep found");
+            return Status.Failure;
+        }
+        Target.Value = nearestSheep;
         return Status.Success;
     }
 

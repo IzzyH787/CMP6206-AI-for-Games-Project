@@ -15,11 +15,14 @@ public partial class EatSheepAction : Action
     [SerializeReference] public BlackboardVariable<float> rotationSpeed;
     [SerializeReference] public BlackboardVariable<float> distThreshold;
     [SerializeReference] public BlackboardVariable<float> lastEatTime;
-    bool eatingSheep;
 
     protected override Status OnStart()
     {
-        eatingSheep = false;
+        if (Target.Value == null)
+        {
+            Debug.Log("No target set");
+            return Status.Failure;
+        }
         return Status.Running;
     }
 
@@ -29,7 +32,7 @@ public partial class EatSheepAction : Action
         pathfindingComponent.Value.Pathfind(speed, rotationSpeed);
 
         float dist = Vector3.Distance(Self.Value.transform.position, Target.Value.transform.position);
-        if (dist < distThreshold && !eatingSheep)
+        if (dist <= distThreshold)
         {
             EatSheep();
             return Status.Success;
@@ -42,7 +45,6 @@ public partial class EatSheepAction : Action
     }
     void EatSheep()
     {
-        eatingSheep = true;
         lastEatTime.Value = Time.time;
         Target.Value.GetComponent<Sheep>().HandleDeath();
     }

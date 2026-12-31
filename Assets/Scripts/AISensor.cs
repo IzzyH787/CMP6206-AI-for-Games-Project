@@ -57,6 +57,11 @@ public class AISensor : MonoBehaviour
         for (int i = 0; i < count; i++)
         {
             GameObject obj = colliders[i].gameObject;
+
+            // Ignore itself
+            if (obj == gameObject)
+                continue;
+
             if (IsInSight(obj))
             {
                 objectsInSight.Add(obj);
@@ -73,7 +78,7 @@ public class AISensor : MonoBehaviour
     /// <returns></returns>
     public bool IsInSight(GameObject _obj, bool _useAngle = true)
     {
-        Vector3 origin = transform.position;
+        Vector3 origin = transform.position + centreOffset;
         Vector3 dest = _obj.transform.position;
         Vector3 direction = dest - origin;
 

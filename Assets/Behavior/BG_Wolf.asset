@@ -21,7 +21,15 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 68108869645631502
+    - rid: 68108869645631687
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 30
+    - rid: 68108869645631723
       type: {class: Start, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -32,10 +40,10 @@ MonoBehaviour:
         m_Parent:
           rid: -2
         m_Child:
-          rid: 68108869645631503
+          rid: 68108869645631724
         Repeat: 1
         AllowMultipleRepeatsPerTick: 0
-    - rid: 68108869645631503
+    - rid: 68108869645631724
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -44,12 +52,12 @@ MonoBehaviour:
         Graph:
           rid: 4281547865267372223
         m_Parent:
-          rid: 68108869645631502
+          rid: 68108869645631723
         m_Children:
-        - rid: 68108869645631519
-        - rid: 68108869645631520
+        - rid: 68108869645631740
+        - rid: 68108869645631741
         m_RegisteredObservers: []
-    - rid: 68108869645631504
+    - rid: 68108869645631725
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -57,7 +65,7 @@ MonoBehaviour:
           m_Value1: 0
         Name: Self
         m_Value: {fileID: 0}
-    - rid: 68108869645631505
+    - rid: 68108869645631726
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -65,7 +73,7 @@ MonoBehaviour:
           m_Value1: 1199430442620849242
         Name: Target
         m_Value: {fileID: 0}
-    - rid: 68108869645631506
+    - rid: 68108869645631727
       type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -73,7 +81,7 @@ MonoBehaviour:
           m_Value1: 6607788100438408909
         Name: Speed
         m_Value: 9
-    - rid: 68108869645631507
+    - rid: 68108869645631728
       type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -81,7 +89,7 @@ MonoBehaviour:
           m_Value1: 11204437589801876054
         Name: RotationSpeed
         m_Value: 20
-    - rid: 68108869645631508
+    - rid: 68108869645631729
       type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -89,7 +97,7 @@ MonoBehaviour:
           m_Value1: 5865680185981436482
         Name: DistanceThreshold
         m_Value: 0.5
-    - rid: 68108869645631509
+    - rid: 68108869645631730
       type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -97,7 +105,7 @@ MonoBehaviour:
           m_Value1: 13444692875401793102
         Name: sightDistance
         m_Value: 50
-    - rid: 68108869645631510
+    - rid: 68108869645631731
       type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -105,7 +113,7 @@ MonoBehaviour:
           m_Value1: 1904202723422065304
         Name: isHungry
         m_Value: 0
-    - rid: 68108869645631511
+    - rid: 68108869645631732
       type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -113,7 +121,7 @@ MonoBehaviour:
           m_Value1: 10416053019923221438
         Name: lastEatTime
         m_Value: 0
-    - rid: 68108869645631512
+    - rid: 68108869645631733
       type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -121,7 +129,7 @@ MonoBehaviour:
           m_Value1: 3472139370343557055
         Name: timeUntilHunger
         m_Value: 5
-    - rid: 68108869645631513
+    - rid: 68108869645631734
       type: {class: 'BlackboardVariable`1[[System.Collections.Generic.List`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -129,7 +137,7 @@ MonoBehaviour:
           m_Value1: 10795370129006543749
         Name: VisibleSheep
         m_Value: []
-    - rid: 68108869645631514
+    - rid: 68108869645631735
       type: {class: 'BlackboardVariable`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -137,7 +145,7 @@ MonoBehaviour:
           m_Value1: 4186981305498202160
         Name: minBound
         m_Value: {fileID: 0}
-    - rid: 68108869645631515
+    - rid: 68108869645631736
       type: {class: 'BlackboardVariable`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -145,7 +153,7 @@ MonoBehaviour:
           m_Value1: 7204454701409233218
         Name: maxBound
         m_Value: {fileID: 0}
-    - rid: 68108869645631516
+    - rid: 68108869645631737
       type: {class: 'BlackboardVariable`1[[SheepFlockManager, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -153,7 +161,7 @@ MonoBehaviour:
           m_Value1: 4903730939521928007
         Name: FlockManager
         m_Value: {fileID: 0}
-    - rid: 68108869645631517
+    - rid: 68108869645631738
       type: {class: 'BlackboardVariable`1[[Pathfinding, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -161,7 +169,7 @@ MonoBehaviour:
           m_Value1: 13223899468767155189
         Name: PathfindingComponent
         m_Value: {fileID: 0}
-    - rid: 68108869645631518
+    - rid: 68108869645631739
       type: {class: 'BlackboardVariable`1[[AISensor, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -169,7 +177,7 @@ MonoBehaviour:
           m_Value1: 18228352916507787148
         Name: AISensorComponent
         m_Value: {fileID: 0}
-    - rid: 68108869645631519
+    - rid: 68108869645631740
       type: {class: UpdateHungerAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -178,14 +186,14 @@ MonoBehaviour:
         Graph:
           rid: 4281547865267372223
         m_Parent:
-          rid: 68108869645631503
+          rid: 68108869645631724
         isHungry:
-          rid: 68108869645631510
+          rid: 68108869645631731
         lastEatTime:
-          rid: 68108869645631511
+          rid: 68108869645631732
         timeUntilHunger:
-          rid: 68108869645631512
-    - rid: 68108869645631520
+          rid: 68108869645631733
+    - rid: 68108869645631741
       type: {class: SelectorComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -194,14 +202,14 @@ MonoBehaviour:
         Graph:
           rid: 4281547865267372223
         m_Parent:
-          rid: 68108869645631503
+          rid: 68108869645631724
         m_Children:
-        - rid: 68108869645631521
-        - rid: 68108869645631522
+        - rid: 68108869645631742
+        - rid: 68108869645631743
         m_RegisteredObservers:
         - Observer:
-            rid: 68108869645631522
-    - rid: 68108869645631521
+            rid: 68108869645631743
+    - rid: 68108869645631742
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -210,12 +218,12 @@ MonoBehaviour:
         Graph:
           rid: 4281547865267372223
         m_Parent:
-          rid: 68108869645631520
+          rid: 68108869645631741
         m_Children:
-        - rid: 68108869645631523
-        - rid: 68108869645631524
+        - rid: 68108869645631744
+        - rid: 68108869645631745
         m_RegisteredObservers: []
-    - rid: 68108869645631522
+    - rid: 68108869645631743
       type: {class: ObserverAbortModifier, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -224,15 +232,15 @@ MonoBehaviour:
         Graph:
           rid: 4281547865267372223
         m_Parent:
-          rid: 68108869645631520
+          rid: 68108869645631741
         m_Child:
-          rid: 68108869645631525
+          rid: 68108869645631746
         m_Conditions:
-        - rid: 68108869645631526
-        - rid: 68108869645631527
+        - rid: 68108869645631747
+        - rid: 68108869645631748
         m_RequiresAllConditions: 1
         m_AbortTarget: 2
-    - rid: 68108869645631523
+    - rid: 68108869645631744
       type: {class: HungerCheckAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -241,10 +249,10 @@ MonoBehaviour:
         Graph:
           rid: 4281547865267372223
         m_Parent:
-          rid: 68108869645631521
+          rid: 68108869645631742
         isHungry:
-          rid: 68108869645631510
-    - rid: 68108869645631524
+          rid: 68108869645631731
+    - rid: 68108869645631745
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -253,12 +261,12 @@ MonoBehaviour:
         Graph:
           rid: 4281547865267372223
         m_Parent:
-          rid: 68108869645631521
+          rid: 68108869645631742
         m_Children:
-        - rid: 68108869645631528
-        - rid: 68108869645631529
+        - rid: 68108869645631749
+        - rid: 68108869645631750
         m_RegisteredObservers: []
-    - rid: 68108869645631525
+    - rid: 68108869645631746
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -267,28 +275,28 @@ MonoBehaviour:
         Graph:
           rid: 4281547865267372223
         m_Parent:
-          rid: 68108869645631522
+          rid: 68108869645631743
         m_Children:
-        - rid: 68108869645631530
-        - rid: 68108869645631531
+        - rid: 68108869645631751
+        - rid: 68108869645631752
         m_RegisteredObservers: []
-    - rid: 68108869645631526
+    - rid: 68108869645631747
       type: {class: SheepAreVisibleCondition, ns: , asm: Assembly-CSharp}
       data:
         Graph:
           rid: 4281547865267372223
         Sensor:
-          rid: 68108869645631518
-    - rid: 68108869645631527
+          rid: 68108869645631739
+    - rid: 68108869645631748
       type: {class: WolfBecomeHungryCondition, ns: , asm: Assembly-CSharp}
       data:
         Graph:
           rid: 4281547865267372223
         TimeUntilHunger:
-          rid: 68108869645631512
+          rid: 68108869645631733
         LastEatTime:
-          rid: 68108869645631511
-    - rid: 68108869645631528
+          rid: 68108869645631732
+    - rid: 68108869645631749
       type: {class: FindSheepAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -297,12 +305,18 @@ MonoBehaviour:
         Graph:
           rid: 4281547865267372223
         m_Parent:
-          rid: 68108869645631524
+          rid: 68108869645631745
+        Self:
+          rid: 68108869645631725
         aiSensorComponent:
-          rid: 68108869645631518
+          rid: 68108869645631739
+        sheepFlockManager:
+          rid: 68108869645631737
         visibleSheep:
-          rid: 68108869645631513
-    - rid: 68108869645631529
+          rid: 68108869645631734
+        Target:
+          rid: 68108869645631726
+    - rid: 68108869645631750
       type: {class: TimeOutModifier, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -311,12 +325,12 @@ MonoBehaviour:
         Graph:
           rid: 4281547865267372223
         m_Parent:
-          rid: 68108869645631524
+          rid: 68108869645631745
         m_Child:
-          rid: 68108869645631532
+          rid: 68108869645631753
         Duration:
-          rid: 68108869645631533
-    - rid: 68108869645631530
+          rid: 68108869645631687
+    - rid: 68108869645631751
       type: {class: MoveToRandomPointAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -325,18 +339,18 @@ MonoBehaviour:
         Graph:
           rid: 4281547865267372223
         m_Parent:
-          rid: 68108869645631525
+          rid: 68108869645631746
         Self:
-          rid: 68108869645631504
+          rid: 68108869645631725
         pathfindingComponent:
-          rid: 68108869645631517
+          rid: 68108869645631738
         distThreshold:
-          rid: 68108869645631508
+          rid: 68108869645631729
         speed:
-          rid: 68108869645631506
+          rid: 68108869645631727
         rotationSpeed:
-          rid: 68108869645631507
-    - rid: 68108869645631531
+          rid: 68108869645631728
+    - rid: 68108869645631752
       type: {class: UpdateHungerAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -345,14 +359,14 @@ MonoBehaviour:
         Graph:
           rid: 4281547865267372223
         m_Parent:
-          rid: 68108869645631525
+          rid: 68108869645631746
         isHungry:
-          rid: 68108869645631510
+          rid: 68108869645631731
         lastEatTime:
-          rid: 68108869645631511
+          rid: 68108869645631732
         timeUntilHunger:
-          rid: 68108869645631512
-    - rid: 68108869645631532
+          rid: 68108869645631733
+    - rid: 68108869645631753
       type: {class: EatSheepAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -361,61 +375,21 @@ MonoBehaviour:
         Graph:
           rid: 4281547865267372223
         m_Parent:
-          rid: 68108869645631529
+          rid: 68108869645631750
         Self:
-          rid: 68108869645631504
+          rid: 68108869645631725
         Target:
-          rid: 68108869645631505
+          rid: 68108869645631726
         pathfindingComponent:
-          rid: 68108869645631534
+          rid: 68108869645631738
         speed:
-          rid: 68108869645631535
+          rid: 68108869645631727
         rotationSpeed:
-          rid: 68108869645631536
+          rid: 68108869645631728
         distThreshold:
-          rid: 68108869645631537
+          rid: 68108869645631729
         lastEatTime:
-          rid: 68108869645631511
-    - rid: 68108869645631533
-      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: 30
-    - rid: 68108869645631534
-      type: {class: 'BlackboardVariable`1[[Pathfinding, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: {fileID: 0}
-    - rid: 68108869645631535
-      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: 0
-    - rid: 68108869645631536
-      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: 0
-    - rid: 68108869645631537
-      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: 0
+          rid: 68108869645631732
     - rid: 4281547865267372223
       type: {class: BehaviorGraphModule, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -427,8 +401,8 @@ MonoBehaviour:
           rid: 4281547865267372224
         BlackboardGroupReferences: []
         Root:
-          rid: 68108869645631502
-        m_VersionTimestamp: 639343463498810430
+          rid: 68108869645631723
+        m_VersionTimestamp: 639343505271693804
     - rid: 4281547865267372224
       type: {class: BlackboardReference, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -439,21 +413,21 @@ MonoBehaviour:
       type: {class: Blackboard, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         m_Variables:
-        - rid: 68108869645631504
-        - rid: 68108869645631505
-        - rid: 68108869645631506
-        - rid: 68108869645631507
-        - rid: 68108869645631508
-        - rid: 68108869645631509
-        - rid: 68108869645631510
-        - rid: 68108869645631511
-        - rid: 68108869645631512
-        - rid: 68108869645631513
-        - rid: 68108869645631514
-        - rid: 68108869645631515
-        - rid: 68108869645631516
-        - rid: 68108869645631517
-        - rid: 68108869645631518
+        - rid: 68108869645631725
+        - rid: 68108869645631726
+        - rid: 68108869645631727
+        - rid: 68108869645631728
+        - rid: 68108869645631729
+        - rid: 68108869645631730
+        - rid: 68108869645631731
+        - rid: 68108869645631732
+        - rid: 68108869645631733
+        - rid: 68108869645631734
+        - rid: 68108869645631735
+        - rid: 68108869645631736
+        - rid: 68108869645631737
+        - rid: 68108869645631738
+        - rid: 68108869645631739
 --- !u!114 &-6016647515514026401
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -498,7 +472,7 @@ MonoBehaviour:
   - rid: 68108850043027546
   - rid: 68108850043027865
   - rid: 68108865826194352
-  m_VersionTimestamp: 639343463498810430
+  m_VersionTimestamp: 639343505271693804
   m_SerializedVersion: 3
   m_DebugInfo: {fileID: -6016647515514026401}
   m_RuntimeGraph: {fileID: -8986017025905477781}
@@ -638,16 +612,31 @@ MonoBehaviour:
       m_Value0: 7552379229109466693
       m_Value1: 3493751891722432197
     Variables:
+    - Name: Self
+      Type:
+        m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+      Tooltip: 
     - Name: aiSensorComponent
       Type:
         m_SerializableType: AISensor, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
           PublicKeyToken=null
+      Tooltip: 
+    - Name: sheepFlockManager
+      Type:
+        m_SerializableType: SheepFlockManager, Assembly-CSharp, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
       Tooltip: 
     - Name: visibleSheep
       Type:
         m_SerializableType: System.Collections.Generic.List`1[[UnityEngine.GameObject,
           UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]],
           mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+      Tooltip: 
+    - Name: Target
+      Type:
+        m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
     IsPlaceholder: 0
@@ -1178,7 +1167,7 @@ MonoBehaviour:
     - rid: 68108849838555719
       type: {class: ModifierNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
       data:
-        Position: {x: -142.15714, y: 507.54004}
+        Position: {x: -143.09216, y: 509.4101}
         ID:
           m_Value0: 11130421903121131948
           m_Value1: 17477247778491189634
@@ -1435,8 +1424,11 @@ MonoBehaviour:
           m_Value0: 7552379229109466693
           m_Value1: 3493751891722432197
         m_FieldValues:
+        - rid: 68108869645631580
         - rid: 68108850043028167
+        - rid: 68108869645631538
         - rid: 68108850043028284
+        - rid: 68108869645631581
     - rid: 68108850043027866
       type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
@@ -1637,7 +1629,7 @@ MonoBehaviour:
     - rid: 68108865826194352
       type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
       data:
-        Position: {x: -138.90002, y: 632.4185}
+        Position: {x: -138.90002, y: 633.3535}
         ID:
           m_Value0: 2238995402068712045
           m_Value1: 14960155824874273425
@@ -1710,7 +1702,7 @@ MonoBehaviour:
         LocalValue:
           rid: 68108865826194366
         LinkedVariable:
-          rid: -2
+          rid: 68108869645631654
     - rid: 68108865826194358
       type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
       data:
@@ -1721,7 +1713,7 @@ MonoBehaviour:
         LocalValue:
           rid: 68108865826194367
         LinkedVariable:
-          rid: -2
+          rid: 68108869645631655
     - rid: 68108865826194359
       type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
       data:
@@ -1732,7 +1724,7 @@ MonoBehaviour:
         LocalValue:
           rid: 68108865826194368
         LinkedVariable:
-          rid: -2
+          rid: 68108869645631690
     - rid: 68108865826194360
       type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
       data:
@@ -1743,7 +1735,7 @@ MonoBehaviour:
         LocalValue:
           rid: 68108865826194369
         LinkedVariable:
-          rid: -2
+          rid: 68108869645631722
     - rid: 68108865826194361
       type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
       data:
@@ -1841,6 +1833,133 @@ MonoBehaviour:
         IsExposed: 0
         m_IsShared: 0
         m_Value: 0
+    - rid: 68108869645631538
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: sheepFlockManager
+        Type:
+          m_SerializableType: SheepFlockManager, Assembly-CSharp, Version=0.0.0.0,
+            Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 68108869645631539
+        LinkedVariable:
+          rid: 68108869645631540
+    - rid: 68108869645631539
+      type: {class: 'BlackboardVariable`1[[SheepFlockManager, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: {fileID: 0}
+    - rid: 68108869645631540
+      type: {class: 'TypedVariableModel`1[[SheepFlockManager, Assembly-CSharp]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 17979570125845574357
+          m_Value1: 4903730939521928007
+        Name: FlockManager
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: {fileID: 0}
+    - rid: 68108869645631580
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Self
+        Type:
+          m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0,
+            Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 68108869645631582
+        LinkedVariable:
+          rid: 68108869645631584
+    - rid: 68108869645631581
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Target
+        Type:
+          m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0,
+            Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 68108869645631583
+        LinkedVariable:
+          rid: 68108869645631622
+    - rid: 68108869645631582
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: {fileID: 0}
+    - rid: 68108869645631583
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: {fileID: 0}
+    - rid: 68108869645631584
+      type: {class: 'TypedVariableModel`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: {fileID: 0}
+    - rid: 68108869645631622
+      type: {class: 'TypedVariableModel`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 9257216544277951058
+          m_Value1: 1199430442620849242
+        Name: Target
+        IsExposed: 0
+        m_IsShared: 0
+        m_Value: {fileID: 0}
+    - rid: 68108869645631654
+      type: {class: 'TypedVariableModel`1[[Pathfinding, Assembly-CSharp]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 3552923495307337958
+          m_Value1: 13223899468767155189
+        Name: PathfindingComponent
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: {fileID: 0}
+    - rid: 68108869645631655
+      type: {class: 'TypedVariableModel`1[[System.Single, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 9231655647250081823
+          m_Value1: 6607788100438408909
+        Name: Speed
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: 9
+    - rid: 68108869645631690
+      type: {class: 'TypedVariableModel`1[[System.Single, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 6760636446047523723
+          m_Value1: 11204437589801876054
+        Name: RotationSpeed
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: 20
+    - rid: 68108869645631722
+      type: {class: 'TypedVariableModel`1[[System.Single, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 14289802411625450995
+          m_Value1: 5865680185981436482
+        Name: DistanceThreshold
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: 0.5
     - rid: 4281547865267372228
       type: {class: StartNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
       data:
@@ -1901,7 +2020,7 @@ MonoBehaviour:
   - rid: 68108641361985918
   - rid: 68108641361986373
   - rid: 68108850043028211
-  m_VersionTimestamp: 639343463497024839
+  m_VersionTimestamp: 639343502971844254
   m_CommandBuffer:
     m_Commands: []
   m_RuntimeBlackboardAsset: {fileID: 7338129352455512828}
@@ -2070,7 +2189,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c02bb70996b49eba31d0c206e28da24, type: 3}
   m_Name: BG_Wolf Blackboard
   m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.RuntimeBlackboardAsset
-  VersionTimestamp: 639343463497024839
+  VersionTimestamp: 639343502971844254
   AssetID:
     m_Value0: 14125949379054026705
     m_Value1: 7745765733651984680
