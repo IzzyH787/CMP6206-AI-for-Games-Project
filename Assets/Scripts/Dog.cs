@@ -6,7 +6,7 @@ public class Dog : MonoBehaviour
 {
     [Header("General")]
     // Default facing +x axis 
-    private DogState state;
+    [SerializeField] private DogState state;
     Pathfinding pathfindingComponent;
     float lastStateChangeTime;
 

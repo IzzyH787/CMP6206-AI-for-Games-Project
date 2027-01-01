@@ -118,13 +118,18 @@ public class WorldGrid : MonoBehaviour
             Node playerNode = NodeFromWorldPoint(Player.position);
             foreach (Node node in grid)
             {
-                Gizmos.color = node.isWalkable ? Color.white : Color.red;
+                if (!node.isWalkable)
+                {
+                    Gizmos.color = Color.red;
+                    Gizmos.DrawCube(node.worldPosition, Vector3.one * (nodeDiameter - 0.4f)); // Draws cubes for each node in grid (-.4 to give larger gap in gizmos drawn)
+                }
 
                 // Special color for node with player
                 if (playerNode == node)
+                {
                     Gizmos.color = Color.cyan;
-
-                Gizmos.DrawCube(node.worldPosition, Vector3.one * (nodeDiameter - 0.4f)); // Draws cubes for each node in grid (-.4 to give larger gap in gizmos drawn)
+                    Gizmos.DrawCube(node.worldPosition, Vector3.one * (nodeDiameter - 0.4f)); // Draws cubes for each node in grid (-.4 to give larger gap in gizmos drawn)
+                }
             }
         }
     }

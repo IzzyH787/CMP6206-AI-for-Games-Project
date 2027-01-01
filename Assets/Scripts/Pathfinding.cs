@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Linq;
 
 public class Pathfinding : MonoBehaviour
 {
@@ -8,16 +9,22 @@ public class Pathfinding : MonoBehaviour
     public Color pathColor;
     bool lackOfPathWarningSent;
 
-    public void FindPathFromSelfToObject(GameObject _obj)
+    public List<Node> FindPathFromSelfToObject(GameObject _obj, bool _overridePath = true)
     {
-        FindPath(transform.position, _obj.transform.position);
+        return FindPath(transform.position, _obj.transform.position, _overridePath);
     }
-    public void FindPathFromSelfToPosition(Vector3 _pos)
+    public List<Node> FindPathFromSelfToPosition(Vector3 _pos, bool _overridePath = true)
     {
-        FindPath(transform.position, _pos);
+        return FindPath(transform.position, _pos, _overridePath);
     }
-    public void FindPath(Vector3 _startPosition, Vector3 _targetPosition)
+    public List<Node> FindPathFromNodeToNode(Node _startNode, Node _endNode, bool _overridePath = false)
     {
+        return FindPath(_startNode.worldPosition, _endNode.worldPosition, _overridePath);
+    }
+    public List<Node> FindPath(Vector3 _startPosition, Vector3 _targetPosition, bool _overridePath = true)
+    {
+        List<Node> path = new List<Node>();
+
         Debug.Log($"{gameObject.name} finding new path...");
         WorldGrid.Instance.ResetNodes(); // Reset previous costs found for nodes
 
@@ -36,8 +43,8 @@ public class Pathfinding : MonoBehaviour
 
             if (currentNode == targetNode)
             {
-                RetracePath(startNode, targetNode);
-                return; // Exit out as found path to node
+                path = RetracePath(startNode, targetNode, _overridePath);
+                return path; // Exit out as found path to node
             }
 
             foreach (Node neighbour in WorldGrid.Instance.GetNeighbours(currentNode))
@@ -59,9 +66,10 @@ public class Pathfinding : MonoBehaviour
                 }
             }
         }
+        return path;
     }
 
-    void RetracePath(Node _startNode, Node _endNode)
+    List<Node> RetracePath(Node _startNode, Node _endNode, bool _overridePath = true)
     {
         List<Node> path = new List<Node>();
         Node currentNode = _endNode; // start at end as retracing path
@@ -73,7 +81,11 @@ public class Pathfinding : MonoBehaviour
         }
 
         path.Reverse(); // Sorts list to be start -> end
-        currentPathToFollow = path;
+
+        if (_overridePath)
+            currentPathToFollow = path;
+
+        return path;
     }
     public int GetDistance(Node _nodeA, Node _nodeB)
     {
@@ -106,10 +118,22 @@ public class Pathfinding : MonoBehaviour
             Vector3 centreToWayPoint = _clockwise ? Quaternion.AngleAxis(i, Vector3.up) * centreToObject : Quaternion.AngleAxis(-i, Vector3.up) * centreToObject;
             Vector3 wayPoint = centreToWayPoint + _centrePos;
             Node wayPointNode = WorldGrid.Instance.NodeFromWorldPoint(wayPoint);
-            // If next node not null, start node or already in path add to path to follow
-            if (wayPointNode != null && wayPointNode != startNode && !currentPathToFollow.Contains(wayPointNode)) 
+            // If next node NOT null, NOT  start node, NOT already in path AND IS walkable
+            if (wayPointNode != null && wayPointNode != startNode && !currentPathToFollow.Contains(wayPointNode) && wayPointNode.isWalkable) 
             { 
-                currentPathToFollow.Add(wayPointNode);
+                // If first node to add to path or adjacent to last node
+                if (currentPathToFollow.Count == 0 || WorldGrid.Instance.GetNeighbours(currentPathToFollow.Last()).Contains(wayPointNode))
+                    currentPathToFollow.Add(wayPointNode);
+                // Gap between this node and last in path so pathfind gap
+                else
+                {
+                    foreach(Node _node in FindPathFromNodeToNode(currentPathToFollow.Last(), wayPointNode, false))
+                    {
+                        // Prevent adding duplicate nodes
+                        if (!currentPathToFollow.Contains(_node))
+                            currentPathToFollow.Add(_node);
+                    }
+                }
             }
         }
     }
