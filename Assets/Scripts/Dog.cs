@@ -115,6 +115,7 @@ public class Dog : MonoBehaviour
         //Debug.Log($"State changes from {state} to {_state}");
         state = _state;
         lastStateChangeTime = Time.time;
+        commandFirstFrame = true;
     }
     public void FollowPlayer()
     {
@@ -180,8 +181,9 @@ public class Dog : MonoBehaviour
     public void Wander()
     {
         // Check if new point need to be picked
-        if (wanderDestination == null || Utilities.CalculateDistanceToPosition(gameObject, wanderDestination) < distanceToDestinationThreshold)
+        if (commandFirstFrame || wanderDestination == null || Utilities.CalculateDistanceToPosition(gameObject, wanderDestination) < distanceToDestinationThreshold)
         {
+            commandFirstFrame = false;
             wanderDestination = Utilities.RandomWalkablePosition();
             pathfindingComponent.FindPathFromSelfToPosition(wanderDestination);
         }
@@ -220,7 +222,7 @@ public class Dog : MonoBehaviour
             isCircling = false;
         }
 
-        if (!isCircling)
+        if(!isCircling) 
         {
             Vector3 flockCentre = SheepFlockManager.Instance.CentreOfFlock();
             float distToCentre = Vector3.Distance(transform.position, flockCentre);
@@ -239,7 +241,16 @@ public class Dog : MonoBehaviour
                 pathfindingComponent.FindPathFromSelfToPosition(target);
             }
         }
-        pathfindingComponent.Pathfind(speed, rotationSpeed); // Path will have been decided by prior checks 
+
+        // If path not complete
+        if (pathfindingComponent.currentPathToFollow.Count > 0)
+            pathfindingComponent.Pathfind(speed, rotationSpeed); // Path will have been decided by prior checks 
+        // Path complete return to wander state
+        else
+        {
+            isCircling = false;
+            UpdateState(DogState.WANDERING);
+        }
     }
     public void ComeBy()
     {
