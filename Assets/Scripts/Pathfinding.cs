@@ -18,6 +18,7 @@ public class Pathfinding : MonoBehaviour
     }
     public void FindPath(Vector3 _startPosition, Vector3 _targetPosition)
     {
+        Debug.Log($"{gameObject.name} finding new path...");
         WorldGrid.Instance.ResetNodes(); // Reset previous costs found for nodes
 
         Node startNode = WorldGrid.Instance.NodeFromWorldPoint(_startPosition);
@@ -94,8 +95,9 @@ public class Pathfinding : MonoBehaviour
     /// <param name="_startPos"></param>
     /// <param name="_degreesOfPath">How far the [ath should curve about the centre, by default 270 degrees</param>
     /// <param name="_clockwise"></param>
-    public void CreateRoundPath(Vector3 _centrePos, Vector3 _startPos, int _degreesOfPath = 270, bool _clockwise = true)
+    public void CreateRoundPath(Vector3 _centrePos, Vector3 _startPos, bool _clockwise = true, int _degreesOfPath = 270)
     {
+        Debug.Log($"{gameObject.name} finding new round path...");
         currentPathToFollow.Clear();
         Node startNode = WorldGrid.Instance.NodeFromWorldPoint(_startPos);
         Vector3 centreToObject = _startPos - _centrePos;
