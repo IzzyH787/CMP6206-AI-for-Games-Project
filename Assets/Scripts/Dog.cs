@@ -213,7 +213,7 @@ public class Dog : MonoBehaviour
         gameObject.transform.position += transform.forward * speed * Time.deltaTime;
 
     }
-    public void ComeBy()
+    /*public void ComeBy()
     {
         // Reset properties on each commmand
         if (commandFirstFrame)
@@ -240,14 +240,15 @@ public class Dog : MonoBehaviour
 
         if (isCircling)
         {
-            // If has way point and close enough OR not have waypoint - find new waypoint
+            pathfindingComponent.Pathfind(speed, rotationSpeed);
+            *//*// If has way point and close enough OR not have waypoint - find new waypoint
             if (Vector3.Distance(transform.position, nextTargetWayPoint) <= distanceToDestinationThreshold || !hasWayPoint)
             {
                 //Debug.Log($"New way point needed, dist: {Vector3.Distance(transform.position, nextTargetWayPoint)}");
                 GetNextWayPoint(targetRadius, angleStep);
             }    
             //Debug.Log("Navigating to way point");
-            Follow(nextTargetWayPoint);    
+            Follow(nextTargetWayPoint);   *//*
         }
         // Not circling
         else
@@ -272,6 +273,37 @@ public class Dog : MonoBehaviour
                 pathfindingComponent.Pathfind(speed, rotationSpeed);
             }
         }
+    }*/
+    public void ComeBy()
+    {
+        // Reset vars if first frame of command
+        if (commandFirstFrame)
+        {
+            commandFirstFrame = false;
+
+            isCircling = false;
+        }
+
+        if (!isCircling)
+        {
+            Vector3 flockCentre = SheepFlockManager.Instance.CentreOfFlock();
+            float distToCentre  = Vector3.Distance(transform.position, flockCentre);
+            // If close enough start circling
+            if (distToCentre < circlingRadius && distToCentre > (circlingRadius - circlingRadiusMargin))
+            {
+                isCircling = true;
+                pathfindingComponent.CreateRoundPath(flockCentre, transform.position);
+            }
+            // Not close enough yet keep navgiating towards centre
+            else
+            {
+                // Find nearest point in circling radius
+                Vector3 centreToDog = transform.position - flockCentre;
+                Vector3 target = flockCentre + centreToDog * (circlingRadius - (circlingRadiusMargin / 2)); 
+                pathfindingComponent.FindPathFromSelfToPosition(target);
+            }
+        }
+        pathfindingComponent.Pathfind(speed, rotationSpeed); // Path will have been decided by prior checks 
     }
 
     public void GetNextWayPoint(float _radius, float _angleStep)

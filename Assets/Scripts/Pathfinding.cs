@@ -88,28 +88,28 @@ public class Pathfinding : MonoBehaviour
     }
 
     /// <summary>
-    /// 
+    /// Creates a round path from object's start position about given centre
     /// </summary>
     /// <param name="_centrePos"></param>
-    /// <param name="_radius"></param>
     /// <param name="_startPos"></param>
-    /// <param name="_angleSteps">If circular path was created about centre how many way points would be used</param>
-    public Vector3 NextPointOnCurvePath(Vector3 _centrePos, Vector3 _startPos, float _radius = 10, float _angleStep = 15, bool _clockwise = true)
+    /// <param name="_degreesOfPath">How far the [ath should curve about the centre, by default 270 degrees</param>
+    /// <param name="_clockwise"></param>
+    public void CreateRoundPath(Vector3 _centrePos, Vector3 _startPos, int _degreesOfPath = 270, bool _clockwise = true)
     {
-        /*Vector3 centreToStartDir = _startPos - _centrePos;
-        centreToStartDir.y = 0; // No vertical position
-        //float startAngle = Vector3.SignedAngle(Vector3.right, centreToStartDir, Vector3.up); // angle in degrees - guaranteed to be positive
-
-        float nextAngle = _clockwise ? startAngle + _angleStep : startAngle - _angleStep;
-        nextAngle *= Mathf.Deg2Rad; // position calc needs to be done in radians
-
-        Vector3 nextWayPointPos = _centrePos + new Vector3(_radius * Mathf.Cos(nextAngle), 0, _radius * Mathf.Sin(nextAngle));
-        return nextWayPointPos;*/
-
+        currentPathToFollow.Clear();
+        Node startNode = WorldGrid.Instance.NodeFromWorldPoint(_startPos);
         Vector3 centreToObject = _startPos - _centrePos;
-        Vector3 centreToWayPoint = _clockwise ? Quaternion.AngleAxis(_angleStep, Vector3.up) * centreToObject : Quaternion.AngleAxis(-_angleStep, Vector3.up) * centreToObject;
-        Vector3 wayPoint = centreToWayPoint + _centrePos;
-        return wayPoint;
+        for (int i = 0; i < _degreesOfPath ; i++)
+        {
+            Vector3 centreToWayPoint = _clockwise ? Quaternion.AngleAxis(i, Vector3.up) * centreToObject : Quaternion.AngleAxis(-i, Vector3.up) * centreToObject;
+            Vector3 wayPoint = centreToWayPoint + _centrePos;
+            Node wayPointNode = WorldGrid.Instance.NodeFromWorldPoint(wayPoint);
+            // If next node not null, start node or already in path add to path to follow
+            if (wayPointNode != null && wayPointNode != startNode && !currentPathToFollow.Contains(wayPointNode)) 
+            { 
+                currentPathToFollow.Add(wayPointNode);
+            }
+        }
     }
 
     public Node nextNodeInFront()
@@ -146,10 +146,7 @@ public class Pathfinding : MonoBehaviour
             // Navigate towards next node
             MoveToPosition(currentPathToFollow[0].worldPosition, _speed, _rotationSpeed);
         }
-        else
-        {
-            //Debug.Log("No nodes left in path, must be at target");
-        }
+
     }
 
     public void MoveToPosition(Vector3 _targetPos, float _speed, float _rotationSpeed)
