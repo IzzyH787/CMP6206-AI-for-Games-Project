@@ -201,12 +201,17 @@ public class Dog : MonoBehaviour
     }
     public void WalkUp()
     {
-        // Get next walkable node in front of dog
+        if (commandFirstFrame || pathfindingComponent.currentPathToFollow.Count == 0)
+        {
+            commandFirstFrame= false;
+            pathfindingComponent.CreateWalkUpPath();
+        }
 
-        // Path find to it
-        // Move towards facing direction
-        gameObject.transform.position += transform.forward * speed * Time.deltaTime;
-
+        // If path not created (no nodes in front), return to wander state
+        if (pathfindingComponent.currentPathToFollow.Count == 0)
+            UpdateState(DogState.WANDERING);
+        else
+            pathfindingComponent.Pathfind(speed, rotationSpeed);
     }
     /// <summary>
     /// Used by come by and away commands

@@ -1,6 +1,7 @@
-using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
+using UnityEngine.LightTransport;
 
 public class Pathfinding : MonoBehaviour
 {
@@ -137,20 +138,65 @@ public class Pathfinding : MonoBehaviour
             }
         }
     }
-
-    public Node nextNodeInFront()
-    {
-        Node currentNode = WorldGrid.Instance.NodeFromGameObject(gameObject);
-        Node nextNode = currentNode;
-        int iterations = 1;
-        while (nextNode == currentNode)
+    /// <summary>
+    /// Returnbs next node in front of object. Will return nul if no node found (on edge of grid)
+    /// </summary>
+    /// <returns></returns>
+    public Node NextWalkableNodeInFront(Node _startNode, Vector3 _forwardDir)
+    {;
+        Node nextNode = null;
+        // Small increment to avoid edge cases of missing nodes
+        float step = WorldGrid.Instance.nodeDiameter / 10;
+        int i = 1;
+        while(nextNode == null)
         {
-            nextNode = WorldGrid.Instance.NodeFromWorldPoint(transform.position + (transform.forward.normalized * ((WorldGrid.Instance.nodeDiameter / 2) * iterations)));
-            iterations++;
-        }
-        return nextNode;
-    }
+            Node nodeToCheck = WorldGrid.Instance.NodeFromWorldPoint(_startNode.worldPosition + (_forwardDir * i));
 
+            // Outside of grid - stop check
+            if (nodeToCheck == null)
+                return null;
+
+            if (nodeToCheck != _startNode && nodeToCheck.isWalkable)
+            {
+                nextNode = nodeToCheck;
+                return nextNode;
+            }
+            i++;
+        }
+        return null;
+    }
+    /// <summary>
+    /// Creates path for dog to follow when Walk Up Path command called
+    /// </summary>
+    /// <param name="nodesInPath">Number of nodes should be in planned path</param>
+    /// <returns></returns>
+    public List<Node> CreateWalkUpPath(bool _overridePath = true, int _nodesInPath = 10)
+    {
+        List<Node> path = new List<Node>();
+        Node startNode = WorldGrid.Instance.NodeFromGameObject(gameObject);
+        for (int i = 0; i < _nodesInPath; i++)
+        {
+            if (path.Count > 0)
+                startNode = path.Last();
+
+            Node nextNode = NextWalkableNodeInFront(startNode, transform.forward);
+
+            // No more nodes in front - at edge of grid
+            if (nextNode == null)
+                return path;
+
+            // Pathfind to next walkable node in front
+            List<Node> pathToNextNode = FindPathFromNodeToNode(startNode, nextNode);
+
+            foreach(Node _node in pathToNextNode)
+                path.Add(_node);
+        }
+
+        if (_overridePath)
+            currentPathToFollow = path;
+
+        return path;
+    }
     /// <summary>
     /// Performs A* pathfinding with last found path
     /// </summary>
@@ -177,7 +223,7 @@ public class Pathfinding : MonoBehaviour
 
     public void MoveToPosition(Vector3 _targetPos, float _speed, float _rotationSpeed)
     {
-        //Debug.Log($"Moving to {_targetPos} ata speed {_speed}");
+        _targetPos.y = transform.position.y; // Prevent diff in y
         // Rotate towards position
         gameObject.transform.rotation = Quaternion.Lerp(gameObject.transform.rotation,
             Quaternion.LookRotation(_targetPos - transform.position),
