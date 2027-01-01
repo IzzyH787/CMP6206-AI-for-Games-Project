@@ -1,8 +1,9 @@
 using System;
 using Unity.Behavior;
-using UnityEngine;
-using Action = Unity.Behavior.Action;
 using Unity.Properties;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using Action = Unity.Behavior.Action;
 using Random = UnityEngine.Random;
 
 [Serializable, GeneratePropertyBag]
@@ -11,9 +12,12 @@ public partial class MoveToRandomPointAction : Action
 {
     [SerializeReference] public BlackboardVariable<GameObject> Self;
     [SerializeReference] public BlackboardVariable<Pathfinding> pathfindingComponent;
+    [SerializeReference] public BlackboardVariable<AISensor> aiSensorComponent;
     [SerializeReference] public BlackboardVariable<float> distThreshold;
     [SerializeReference] public BlackboardVariable<float> speed;
     [SerializeReference] public BlackboardVariable<float> rotationSpeed;
+    [SerializeReference] public BlackboardVariable<bool> isHungry;
+
 
     Vector3 targetPos;
     protected override Status OnStart()
@@ -30,6 +34,10 @@ public partial class MoveToRandomPointAction : Action
 
     protected override Status OnUpdate()
     {
+        if (ShouldAbort())
+        {
+            return Status.Failure;
+        }
         if (Vector3.Distance(Self.Value.transform.position, targetPos) > distThreshold.Value)
         {
             pathfindingComponent.Value.Pathfind(speed.Value, rotationSpeed.Value);
@@ -44,6 +52,17 @@ public partial class MoveToRandomPointAction : Action
 
     protected override void OnEnd()
     {
+    }
+    bool ShouldAbort()
+    {
+        bool canSeeSheep = false;
+        foreach (GameObject _object in aiSensorComponent.Value.ObjectsInSight)
+        {
+            if (_object.CompareTag("Sheep"))
+                canSeeSheep = true;
+        }
+
+        return isHungry && canSeeSheep;
     }
 }
 

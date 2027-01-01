@@ -11,7 +11,7 @@ public partial class WolfBecomeHungryCondition : Condition
 
     public override bool IsTrue()
     {
-        return Time.time - LastEatTime > TimeUntilHunger;
+        return Time.time - LastEatTime.Value > TimeUntilHunger.Value;
     }
 
     public override void OnStart()

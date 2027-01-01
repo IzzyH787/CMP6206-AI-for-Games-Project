@@ -9,18 +9,20 @@ public partial class SheepAreVisibleCondition : Condition
 {
     [SerializeReference] public BlackboardVariable<AISensor> Sensor;
 
-    List<GameObject> visibleSheep = new List<GameObject>();
+   // List<GameObject> visibleSheep = new List<GameObject>();
     public override bool IsTrue()
     {
+        //visibleSheep.Clear();
         // Check objects current in wolf's line of sight
         foreach (GameObject _object in Sensor.Value.ObjectsInSight)
         {
             // Add objects with sheep tag to list
             if (_object.CompareTag("Sheep"))
-                visibleSheep.Add(_object);
+                return true;
+                //visibleSheep.Add(_object);
         }
-
-        return visibleSheep.Count > 0;
+        return false;
+       // return visibleSheep.Count > 0;
     }
 
     public override void OnStart()
