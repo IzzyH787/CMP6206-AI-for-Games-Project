@@ -208,7 +208,7 @@ public class Dog : MonoBehaviour
         }
 
         // If path not created (no nodes in front), return to wander state
-        if (pathfindingComponent.currentPathToFollow.Count == 0)
+        if (pathfindingComponent.currentPathToFollow.Count == 0 || pathfindingComponent.currentPathToFollow == null)
             UpdateState(DogState.WANDERING);
         else
             pathfindingComponent.Pathfind(speed, rotationSpeed);

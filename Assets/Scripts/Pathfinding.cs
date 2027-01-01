@@ -147,10 +147,16 @@ public class Pathfinding : MonoBehaviour
         Node nextNode = null;
         // Small increment to avoid edge cases of missing nodes
         float step = WorldGrid.Instance.nodeDiameter / 10;
-        int i = 1;
-        while(nextNode == null)
+        int maxSteps = 10000; // To prevent infintie loop if missing null check
+        for (int i = 0; i < maxSteps; i++)
         {
-            Node nodeToCheck = WorldGrid.Instance.NodeFromWorldPoint(_startNode.worldPosition + (_forwardDir * i));
+            Vector3 checkPos = _startNode.worldPosition + (_forwardDir * i * step);
+            // If out of world bounds quit
+            if (checkPos.x < WorldBounds.Instance.MinBound.position.x || checkPos.z < WorldBounds.Instance.MinBound.position.z ||
+                checkPos.x > WorldBounds.Instance.MaxBound.position.x || checkPos.z > WorldBounds.Instance.MaxBound.position.z)
+                return null;
+
+            Node nodeToCheck = WorldGrid.Instance.NodeFromWorldPoint(checkPos);
 
             // Outside of grid - stop check
             if (nodeToCheck == null)
@@ -161,7 +167,6 @@ public class Pathfinding : MonoBehaviour
                 nextNode = nodeToCheck;
                 return nextNode;
             }
-            i++;
         }
         return null;
     }
@@ -187,6 +192,10 @@ public class Pathfinding : MonoBehaviour
 
             // Pathfind to next walkable node in front
             List<Node> pathToNextNode = FindPathFromNodeToNode(startNode, nextNode);
+
+            // Path not found, quite early
+            if (pathToNextNode == null || pathToNextNode.Count == 0)
+                return path;
 
             foreach(Node _node in pathToNextNode)
                 path.Add(_node);
