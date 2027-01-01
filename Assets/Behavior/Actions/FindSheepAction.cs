@@ -19,12 +19,16 @@ public partial class FindSheepAction : Action
 
     protected override Status OnStart()
     {
-        visibleSheep.Value.Clear();
+
         if (sheepFlockManager == null || aiSensorComponent == null)
         {
             Debug.Log("Find sheep action vars not set up");
             return Status.Failure;
         }
+
+        visibleSheep.Value.Clear();
+        nearestDist = float.MaxValue;
+        nearestSheep = null;
 
         // Check objects current in wolf's line of sight
         foreach (GameObject _object in aiSensorComponent.Value.ObjectsInSight)

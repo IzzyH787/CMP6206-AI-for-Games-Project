@@ -386,8 +386,6 @@ MonoBehaviour:
           rid: 68108869645631727
         rotationSpeed:
           rid: 68108869645631728
-        distThreshold:
-          rid: 68108869645631729
         lastEatTime:
           rid: 68108869645631732
     - rid: 4281547865267372223
@@ -1649,7 +1647,6 @@ MonoBehaviour:
         - rid: 68108865826194357
         - rid: 68108865826194358
         - rid: 68108865826194359
-        - rid: 68108865826194360
         - rid: 68108865826194361
     - rid: 68108865826194353
       type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
@@ -1725,17 +1722,6 @@ MonoBehaviour:
           rid: 68108865826194368
         LinkedVariable:
           rid: 68108869645631690
-    - rid: 68108865826194360
-      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
-      data:
-        FieldName: distThreshold
-        Type:
-          m_SerializableType: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral,
-            PublicKeyToken=b77a5c561934e089
-        LocalValue:
-          rid: 68108865826194369
-        LinkedVariable:
-          rid: 68108869645631722
     - rid: 68108865826194361
       type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
       data:
@@ -1800,14 +1786,6 @@ MonoBehaviour:
         Name: 
         m_Value: 0
     - rid: 68108865826194368
-      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: 0
-    - rid: 68108865826194369
       type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -1950,16 +1928,6 @@ MonoBehaviour:
         IsExposed: 1
         m_IsShared: 0
         m_Value: 20
-    - rid: 68108869645631722
-      type: {class: 'TypedVariableModel`1[[System.Single, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
-      data:
-        ID:
-          m_Value0: 14289802411625450995
-          m_Value1: 5865680185981436482
-        Name: DistanceThreshold
-        IsExposed: 1
-        m_IsShared: 0
-        m_Value: 0.5
     - rid: 4281547865267372228
       type: {class: StartNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
       data:
@@ -2020,7 +1988,7 @@ MonoBehaviour:
   - rid: 68108641361985918
   - rid: 68108641361986373
   - rid: 68108850043028211
-  m_VersionTimestamp: 639343502971844254
+  m_VersionTimestamp: 639343512820373341
   m_CommandBuffer:
     m_Commands: []
   m_RuntimeBlackboardAsset: {fileID: 7338129352455512828}

@@ -12,7 +12,7 @@ public class Sheep : MonoBehaviour
 
     [Header("Properties")]
     public SheepState state = SheepState.ALIVE;
-    float deathDelay = 2f;
+    float deathDelay = .5f;
     [Header("Detection")]
     float alignmentThreshold = 10f;
     float flightZoneRadius = 12f;
